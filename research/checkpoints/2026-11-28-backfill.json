@@ -1,0 +1,134 @@
+{
+  "run_id": 46166727020,
+  "head_sha": "5a17bf9378719fe907cd4cb8ebee7e2de7988ced",
+  "source_ref": "4328931c1480da2ede1281a0a6417c4b988a207c",
+  "cutoff_exclusive": "2026-11-28T05:00:00Z",
+  "tests": "14 passed",
+  "artifacts": {
+    "models": {
+      "id": 15272042375,
+      "sha256": "a97fede7116635b644d1c5d4022e6450031fe16613c58cf0c1c58436bef6b332"
+    },
+    "audit": {
+      "id": 15272012671,
+      "sha256": "a20488312673289a8b028fa9ed7340cdf3cd70802494a309f1bd5bb94f3761a7"
+    }
+  },
+  "markets": {
+    "home_margin": {
+      "training_rows": 11107,
+      "numeric_features": 552,
+      "categorical_features": 3,
+      "walk_forward_metrics": {
+        "n_rows": 11107,
+        "n_oof": 9007,
+        "rmse": 15.921483960049299,
+        "mae": 12.602413175195501,
+        "brier": null,
+        "log_loss": null,
+        "interval_80_coverage": 0.7999333851448873
+      },
+      "comparison": {
+        "baseline": "ESPN pregame FPI margin",
+        "anchor_feature": "home_fpi_predicted_margin",
+        "fixed_model_weight": 0.2,
+        "same_row_oof_n": 8935,
+        "baseline_rmse": 15.930077807924734,
+        "model_rmse": 15.872465666133097,
+        "baseline_mae": 12.61331527700056,
+        "model_mae": 12.570609092939367,
+        "relative_rmse_improvement": 0.003616563741011771,
+        "recent_two_season_oof": {
+          "seasons": [
+            2025,
+            2026
+          ],
+          "n": 1769,
+          "baseline_rmse": 15.606608199833463,
+          "model_rmse": 15.507393962747638,
+          "relative_rmse_improvement": 0.0063571940690407905
+        },
+        "status": "marginal_predictive_improvement"
+      },
+      "model_id": "d24d1a5a082c1f22",
+      "artifact": "/home/runner/work/wshl-x-cfb-model/wshl-x-cfb-model/shadow-run/shadow_models/cfb_home_margin_v0.2.0.joblib"
+    },
+    "total_points": {
+      "training_rows": 11107,
+      "numeric_features": 381,
+      "categorical_features": 3,
+      "walk_forward_metrics": {
+        "n_rows": 11107,
+        "n_oof": 9007,
+        "rmse": 16.570852952444998,
+        "mae": 13.151231642695464,
+        "brier": null,
+        "log_loss": null,
+        "interval_80_coverage": 0.7999333851448873
+      },
+      "comparison": {
+        "baseline": "shifted prior-game total expectation",
+        "anchor_feature": "expected_total_pregame_ewm",
+        "fixed_model_weight": 0.4,
+        "same_row_oof_n": 8979,
+        "baseline_rmse": 16.652924319510102,
+        "model_rmse": 16.579119350955285,
+        "baseline_mae": 13.212619264958715,
+        "model_mae": 13.158526267408735,
+        "relative_rmse_improvement": 0.004431952439028971,
+        "recent_two_season_oof": {
+          "seasons": [
+            2025,
+            2026
+          ],
+          "n": 1789,
+          "baseline_rmse": 15.787679806637566,
+          "model_rmse": 15.663492737739334,
+          "relative_rmse_improvement": 0.007866074712638931
+        },
+        "status": "marginal_predictive_improvement"
+      },
+      "model_id": "edf66acd7eafef47",
+      "artifact": "/home/runner/work/wshl-x-cfb-model/wshl-x-cfb-model/shadow-run/shadow_models/cfb_total_points_v0.2.0.joblib"
+    },
+    "team_total_offense_yards": {
+      "training_rows": 22213,
+      "numeric_features": 414,
+      "categorical_features": 2,
+      "walk_forward_metrics": {
+        "n_rows": 22213,
+        "n_oof": 18013,
+        "rmse": 99.36757407375981,
+        "mae": 78.72229038411139,
+        "brier": null,
+        "log_loss": null,
+        "interval_80_coverage": 0.7999222783545218
+      },
+      "comparison": {
+        "baseline": "shifted offense-versus-defense yard expectation",
+        "anchor_feature": "expected_team_offense_yards_pregame_ewm",
+        "fixed_model_weight": 0.9,
+        "same_row_oof_n": 17957,
+        "baseline_rmse": 105.61595834424624,
+        "model_rmse": 99.32985158035146,
+        "baseline_mae": 84.02784460101805,
+        "model_mae": 78.67557359527996,
+        "relative_rmse_improvement": 0.05951853169201711,
+        "recent_two_season_oof": {
+          "seasons": [
+            2025,
+            2026
+          ],
+          "n": 3578,
+          "baseline_rmse": 102.22659408083987,
+          "model_rmse": 92.74477173309421,
+          "relative_rmse_improvement": 0.09275299087287915
+        },
+        "status": "passed_predictive_baseline"
+      },
+      "model_id": "5fd9992a700937ac",
+      "artifact": "/home/runner/work/wshl-x-cfb-model/wshl-x-cfb-model/shadow-run/shadow_models/cfb_team_total_offense_yards_v0.2.0.joblib"
+    }
+  },
+  "decision": "Shadow only. Source coverage not reconciled. Different OOF samples cannot establish superiority over original fitted models. No model promotion."
+}
