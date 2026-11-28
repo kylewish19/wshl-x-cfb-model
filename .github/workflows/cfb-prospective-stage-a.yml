@@ -10,6 +10,10 @@ on:
         description: "Eastern date (must equal current day; pinned history expires after 48h)"
         required: false
         default: ""
+      event_ids:
+        description: "Comma-separated ESPN event IDs; blank uses eligible feed slate"
+        required: false
+        default: ""
 permissions:
   contents: read
   actions: read
@@ -21,6 +25,7 @@ jobs:
       OMP_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "2"
       SLATE_DATE: ${{ inputs.date || '' }}
+      EVENT_IDS: ${{ inputs.event_ids || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p audit
-          python research/prospective_stage_a_v01.py --date "$SLATE_DATE" --raw data/raw --direct artifacts/direct/probability-research/total_points_research.joblib --reference artifacts/reference/totals-matched-research/totals_reference_refit.joblib --yardage artifacts/yardage/yardage-research/yardage_research.joblib --output stage-a | tee audit/stage-a.txt
+          python research/prospective_stage_a_v01.py --date "$SLATE_DATE" --event-ids "$EVENT_IDS" --raw data/raw --direct artifacts/direct/probability-research/total_points_research.joblib --reference artifacts/reference/totals-matched-research/totals_reference_refit.joblib --yardage artifacts/yardage/yardage-research/yardage_research.joblib --output stage-a | tee audit/stage-a.txt
       - name: Preserve freeze and audit
         if: always()
         uses: actions/upload-artifact@v4
