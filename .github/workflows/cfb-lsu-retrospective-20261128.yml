@@ -1,0 +1,75 @@
+name: CFB LSU Arkansas retrospective
+on:
+  push:
+    paths:
+      - .github/workflows/cfb-lsu-retrospective-20261128.yml
+      - research/lsu_arkansas_retrospective_20261128.py
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Eastern date (must equal current day; pinned history expires after 48h)"
+        required: false
+        default: ""
+      event_ids:
+        description: "Comma-separated ESPN event IDs; blank uses eligible feed slate"
+        required: false
+        default: ""
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage-a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      SLATE_DATE: ${{ inputs.date || '' }}
+      EVENT_IDS: ${{ inputs.event_ids || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify and install recovered source
+        run: |
+          echo "3d7eb8d6a795bc6cf056739935af2e4e75b3c59b4faffac6c344c5e15864ec53  cfb-source-2026-11-28.zip" | sha256sum -c -
+          unzip -q cfb-source-2026-11-28.zip -d recovered
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scikit-learn==1.8.0' 'pyarrow==22.0.0' 'scipy==1.16.3' 'joblib==1.5.2'
+          python -m pip install -e recovered
+      - name: Retrieve frozen direct classifier
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-direct-probability-research
+          run-id: 46167607282
+          github-token: ${{ github.token }}
+          path: artifacts/direct
+      - name: Retrieve frozen totals reference
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-totals-matched-research
+          run-id: 46171049677
+          github-token: ${{ github.token }}
+          path: artifacts/reference
+      - name: Retrieve frozen yardage hybrid
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-yardage-research
+          run-id: 46171013332
+          github-token: ${{ github.token }}
+          path: artifacts/yardage
+      - name: Compute retrospective predictions from pinned history
+        run: |
+          set -o pipefail
+          mkdir -p audit
+          python research/lsu_arkansas_retrospective_20261128.py --raw data/raw --direct artifacts/direct/probability-research/total_points_research.joblib --reference artifacts/reference/totals-matched-research/totals_reference_refit.joblib --yardage artifacts/yardage/yardage-research/yardage_research.joblib --output stage-a | tee audit/stage-a.txt
+      - name: Preserve freeze and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-lsu-retrospective-20261128
+          path: |
+            stage-a/
+            audit/
+            data/raw/manifest.json
+          if-no-files-found: warn
