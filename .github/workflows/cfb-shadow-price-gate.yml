@@ -1,0 +1,22 @@
+name: CFB shadow price gate tests
+on:
+  push:
+    paths:
+      - .github/workflows/cfb-shadow-price-gate.yml
+      - research/shadow_price_gate_v01.py
+      - research/test_shadow_price_gate_v01.py
+      - research/prospective_registry_v01.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run shadow gate synthetic tests
+        run: python -m unittest discover -s research -p test_shadow_price_gate_v01.py -v
