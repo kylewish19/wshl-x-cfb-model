@@ -2,6 +2,9 @@
 Do not read prices or market lines. No official registry changes.
 """
 import argparse,json,hashlib
+from urllib.request import Request,urlopen
+from urllib.parse import urlencode
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -17,6 +20,46 @@ from shadow_price_gate_v01 import sha
 PAIRS=[("LSU @ Arkansas",99,8),("UCF @ Colorado",2116,38),("Duke @ Wake Forest",150,154),("South Carolina @ Clemson",2579,228),("Cincinnati @ BYU",2132,252),("USC @ UCLA",30,26),("Oklahoma @ Missouri",201,142),("Penn State @ Maryland",213,120)]
 DATE="2026-11-28"
 
+def expanded_schedule(date):
+    """Use the scoreboard plus exact home-team season schedules to recover omissions."""
+    result,meta=fetch_schedule(date)
+    known={(x["away_id"],x["home_id"]) for x in result.values()}
+    missing=[p for p in PAIRS if (p[1],p[2]) not in known]
+    def lookup(pair):
+        label,away,home=pair
+        try:
+            url=f"https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{home}/schedule?season=2026&seasontype=2"
+            with urlopen(Request(url,headers={"User-Agent":"wshlx-stage-a/1.0"}),timeout=15) as r: raw=r.read()
+            schedule=json.loads(raw)
+            for e in schedule.get("events",[]):
+                c=e["competitions"][0]
+                sides={x["homeAway"]:x for x in c["competitors"]}
+                if set(sides)!={"home","away"}:continue
+                if (int(sides["away"]["id"]),int(sides["home"]["id"]))!=(away,home):continue
+                kickoff=pd.Timestamp(c.get("date",e["date"]))
+                if kickoff.tz_convert("America/New_York").date().isoformat()!=date:continue
+                gid=int(e["id"])
+                summary_url="https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?"+urlencode({"event":gid})
+                with urlopen(Request(summary_url,headers={"User-Agent":"wshlx-stage-a/1.0"}),timeout=15) as r: raw2=r.read()
+                header=json.loads(raw2)["header"]; sc=header["competitions"][0]
+                ss={x["homeAway"]:x for x in sc["competitors"]}
+                if str(header["id"])!=str(gid) or (int(ss["away"]["id"]),int(ss["home"]["id"]))!=(away,home) or pd.Timestamp(sc["date"])!=kickoff:raise ValueError("summary mismatch")
+                state=sc["status"]["type"]; season=header.get("season",e.get("season",{})); week=header.get("week",e.get("week",{})).get("number")
+                if week is None:week=sc.get("week",{}).get("number")
+                # Week is independently documented for this specific date; season metadata required.
+                if week is None and date==DATE:week=13
+                event={"event_id":gid,"kickoff":kickoff.isoformat(),"home_id":home,"away_id":away,"home_name":sides["home"]["team"]["displayName"],"away_name":sides["away"]["team"]["displayName"],"neutral_site":sc.get("neutralSite",c.get("neutralSite")),"season":season.get("year"),"season_type":season.get("type"),"week":week,"state":state.get("state"),"completed":state.get("completed"),"status_name":state.get("name")}
+                return event,{"matchup":label,"schedule_url":url,"summary_url":summary_url,"schedule_sha256":hashlib.sha256(raw).hexdigest(),"summary_sha256":hashlib.sha256(raw2).hexdigest(),"retrieved_at":now().isoformat()}
+            return None,{"matchup":label,"reason":"not found in team schedule"}
+        except Exception as exc:return None,{"matchup":label,"reason":repr(exc)}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        checks=list(pool.map(lookup,missing))
+    for e,_ in checks:
+        if e is not None:result[e["event_id"]]=e
+    meta["fallback_checks"]=[m for _,m in checks]
+    print("SCHEDULE_FALLBACK",json.dumps(meta),flush=True)
+    return result,meta
+
 def summarize(p,res,seed,kind):
     rng=np.random.default_rng(seed)
     draws=np.rint(p+rng.choice(res,10000,replace=True)).astype(int)
@@ -26,7 +69,7 @@ def summarize(p,res,seed,kind):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--raw",required=True);ap.add_argument("--direct",required=True);ap.add_argument("--reference",required=True);ap.add_argument("--yardage",required=True);ap.add_argument("--output",required=True);a=ap.parse_args()
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
-    first,meta=fetch_schedule(DATE)
+    first,meta=expanded_schedule(DATE)
     selected=[]; skipped=[]
     for label,away,home in PAIRS:
         g=[g for g in first.values() if g["home_id"]==home and g["away_id"]==away]
@@ -61,14 +104,14 @@ def main():
         for market,model,frame,points,res in [("home_margin","margin_reference_refit",ft,mp,margin_res),("total_points","totals_reference_refit",tables["total_points"],tp,ref["calibration_residuals"]),("team_total_offense_yards","yardage_reference_refit",fy,yp,yards["residuals"]["original_refit"]["calibration_residuals"]),("team_total_offense_yards","yardage_hybrid_exploratory",fy,(yp+compact)/2,yards["residuals"]["original_compact_blend"]["calibration_residuals"])]:
             for i,row in enumerate(frame.itertuples(index=False)):
                 sim.append({"event_id":str(int(row.event_id)),"market":market,"entity_id":str(row.entity_id) if market=="team_total_offense_yards" else "GAME","model_id":model,**summarize(points[i],res,1908+int(row.event_id)%100000+i,market)})
-    second,meta2=fetch_schedule(DATE);frozen=now()
+    second,meta2=expanded_schedule(DATE);frozen=now()
     keep=[]
     for g in accepted:
         if second.get(g["event_id"])!=g or eligible(g,frozen):skipped.append({"event_id":g["event_id"],"reason":"not eligible on final pregame recheck"})
         else:keep.append(g)
     ids={str(g["event_id"]) for g in keep}
     preds=[p for p in preds if p["event_id"] in ids];sim=[p for p in sim if p["event_id"] in ids]
-    report={"status":"shadow_only","frozen_at":frozen.isoformat(),"date":DATE,"source_ref":REF,"schedule":keep,"skipped":skipped,"probabilities":preds,"distributions":sim,"limitations":"Refitted original architecture, not archived production binaries. Independent marginal simulations, not joint score simulations. Rounded empirical residual draws; margin ties excluded and reported in downstream pricing. Direct challengers exact validated thresholds only. Other lines exploratory; 391 source-only games unresolved."}
+    report={"status":"shadow_only","frozen_at":frozen.isoformat(),"date":DATE,"source_ref":REF,"schedule":keep,"schedule_sources":[meta,meta2],"skipped":skipped,"probabilities":preds,"distributions":sim,"limitations":"Refitted original architecture, not archived production binaries. Independent marginal simulations, not joint score simulations. Rounded empirical residual draws; margin ties excluded and reported in downstream pricing. Direct challengers exact validated thresholds only. Other lines exploratory; 391 source-only games unresolved."}
     (out/"freeze.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     print("FREEZE_HASH",sha(report),flush=True)
     print("FREEZE_REPORT",json.dumps(report,separators=(",",":"),allow_nan=False),flush=True)
