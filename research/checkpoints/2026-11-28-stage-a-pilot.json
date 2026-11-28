@@ -1,0 +1,299 @@
+{
+  "run_id": 46171539437,
+  "artifacts": [
+    {
+      "id": 15273659095,
+      "digest": "sha256:aec064c9b351f43499965f18278e6b5476cc35a5ac9f3e7154af377f76c532b3",
+      "name": "cfb-prospective-stage-a"
+    }
+  ],
+  "manifest": {
+    "status": "shadow_only",
+    "date": "2026-11-28",
+    "source_ref": "4328931c1480da2ede1281a0a6417c4b988a207c",
+    "history_cutoff": "2026-11-28 05:00:00+00:00",
+    "history_games_2026": 838,
+    "unreconciled_history_games": 391,
+    "schedule_first": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261128&groups=80&limit=1000",
+      "retrieved_at": "2026-11-28T17:38:48.207875+00:00",
+      "raw_response_sha256": "fc1cc3e90a6d078818785ac115edb63952fee0acc597b7146353efddb9035a68",
+      "scope": "ESPN FBS group 80; only sanitized schedule fields retained"
+    },
+    "schedule_recheck": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261128&groups=80&limit=1000",
+      "retrieved_at": "2026-11-28T17:39:32.636548+00:00",
+      "raw_response_sha256": "5fce17df77cbc0bd2bc91a73a92c28e7f1d375d81c6b2975893e47ac2ee85b86",
+      "scope": "ESPN FBS group 80; only sanitized schedule fields retained"
+    },
+    "supported_games": [
+      {
+        "event_id": 401862837,
+        "kickoff": "2026-11-28T18:00:00+00:00",
+        "home_id": 151,
+        "away_id": 2226,
+        "home_name": "East Carolina Pirates",
+        "away_name": "Florida Atlantic Owls",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401870804,
+        "kickoff": "2026-11-28T18:00:00+00:00",
+        "home_id": 98,
+        "away_id": 338,
+        "home_name": "Western Kentucky Hilltoppers",
+        "away_name": "Kennesaw State Owls",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401871102,
+        "kickoff": "2026-11-28T18:00:00+00:00",
+        "home_id": 2433,
+        "away_id": 276,
+        "home_name": "UL Monroe Warhawks",
+        "away_name": "Marshall Thundering Herd",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401871103,
+        "kickoff": "2026-11-28T18:00:00+00:00",
+        "home_id": 295,
+        "away_id": 2572,
+        "home_name": "Old Dominion Monarchs",
+        "away_name": "Southern Miss Golden Eagles",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401856875,
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "home_id": 38,
+        "away_id": 2116,
+        "home_name": "Colorado Buffaloes",
+        "away_name": "UCF Knights",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401856878,
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "home_id": 66,
+        "away_id": 2306,
+        "home_name": "Iowa State Cyclones",
+        "away_name": "Kansas State Wildcats",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401862841,
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "home_id": 242,
+        "away_id": 349,
+        "home_name": "Rice Owls",
+        "away_name": "Army Black Knights",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401869947,
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "home_id": 256,
+        "away_id": 324,
+        "home_name": "James Madison Dukes",
+        "away_name": "Coastal Carolina Chanticleers",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401869959,
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "home_id": 2247,
+        "away_id": 309,
+        "home_name": "Georgia State Panthers",
+        "away_name": "Louisiana Ragin' Cajuns",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401871063,
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "home_id": 2623,
+        "away_id": 2335,
+        "home_name": "Missouri State Bears",
+        "away_name": "Liberty Flames",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401871082,
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "home_id": 2229,
+        "away_id": 2534,
+        "home_name": "Florida International Panthers",
+        "away_name": "Sam Houston Bearkats",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401871083,
+        "kickoff": "2026-11-28T19:00:00+00:00",
+        "home_id": 2393,
+        "away_id": 166,
+        "home_name": "Middle Tennessee Blue Raiders",
+        "away_name": "New Mexico State Aggies",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401856764,
+        "kickoff": "2026-11-28T20:00:00+00:00",
+        "home_id": 228,
+        "away_id": 2579,
+        "home_name": "Clemson Tigers",
+        "away_name": "South Carolina Gamecocks",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      },
+      {
+        "event_id": 401858317,
+        "kickoff": "2026-11-28T20:00:00+00:00",
+        "home_id": 259,
+        "away_id": 258,
+        "home_name": "Virginia Tech Hokies",
+        "away_name": "Virginia Cavaliers",
+        "neutral_site": false,
+        "season": 2026,
+        "season_type": 2,
+        "week": 13,
+        "state": "pre",
+        "completed": false,
+        "status_name": "STATUS_SCHEDULED"
+      }
+    ],
+    "skipped": [
+      {
+        "event_id": 401858314,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401858311,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401856761,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401858540,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401858313,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401861969,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401862842,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401866474,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401869954,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401858537,
+        "reason": "not scheduled pregame"
+      },
+      {
+        "event_id": 401856758,
+        "reason": "kickoff within safety buffer or past"
+      }
+    ],
+    "artifact_file_sha256": {
+      "total_points_research.joblib": "f29495daa2a496a136c885de8f64fb8e73779edb10fc64627ad7eaf7851a9b0c",
+      "totals_reference_refit.joblib": "34738b52855c7b89b62c818b2dbe91d50abdbb64d1f66622f0bd960a9abe58e0",
+      "yardage_research.joblib": "aa09404af4b5fa76542c62a437f5f6170a76167f545c7227c4912c688b6ef9fd"
+    },
+    "stage_a_sha256": "1d2232b5623db53358fb00be64d2236bfad9c7ae1de0ae861da739230f1e7147",
+    "probability_rows": 420,
+    "limitations": [
+      "No live odds or official selections. Fixed pinned history, no new game outcomes; 391 source-only games unresolved. Exact evaluated thresholds only. No simulation of untested lines; analytic empirical CDF/direct probabilities. Future slate limited to FBS scoreboard and exact FPI rows. No claim of full slate coverage."
+    ]
+  },
+  "decision": "Shadow only; no official selections or pricing yet."
+}
