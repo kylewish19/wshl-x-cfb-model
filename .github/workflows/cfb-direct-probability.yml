@@ -1,0 +1,76 @@
+name: CFB direct probability challengers
+on:
+  push:
+    paths:
+      - .github/workflows/cfb-direct-probability.yml
+      - research/direct_threshold_v01.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify and install original source
+        run: |
+          echo "3d7eb8d6a795bc6cf056739935af2e4e75b3c59b4faffac6c344c5e15864ec53  cfb-source-2026-11-28.zip" | sha256sum -c -
+          unzip -q cfb-source-2026-11-28.zip -d recovered
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scikit-learn==1.8.0' 'pyarrow==22.0.0' 'scipy==1.16.3' 'joblib==1.5.2'
+          python -m pip install -e 'recovered[dev]'
+      - name: Download verified scoreboard subset
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-scoreboard-audit
+          run-id: 46167423757
+          github-token: ${{ github.token }}
+          path: verified
+      - name: Retrieve pinned source and apply cutoff
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+          from wshlx_football.cfb_backfill import cutoff_team_gamelogs
+          from wshlx_football.ingest.sportsdataverse import ingest_sportsdataverse_cfb,CORE_DATASETS
+          raw=Path("data/raw"); out=Path("data/filtered")
+          years=list(range(2014,2027))
+          manifest=ingest_sportsdataverse_cfb(years,raw,ref="4328931c1480da2ede1281a0a6417c4b988a207c")
+          counts={}
+          for year in years:
+              f=cutoff_team_gamelogs(pd.read_parquet(raw/"adv_team_gamelog"/f"{year}.parquet"),"2026-11-28T05:00:00Z")
+              counts[year]=int(f.game_id.nunique())
+              for dataset in CORE_DATASETS:
+                  p=raw/dataset/f"{year}.parquet"
+                  if not p.exists(): continue
+                  x=f if dataset=="adv_team_gamelog" else pd.read_parquet(p)
+                  if dataset!="adv_team_gamelog": x=x[x.game_id.isin(f.game_id)]
+                  dest=out/dataset/f"{year}.parquet";dest.parent.mkdir(parents=True,exist_ok=True);x.to_parquet(dest,index=False)
+          assert counts[2026]==838,counts
+          Path("data/coverage.json").write_text(json.dumps(counts,indent=2))
+          PY
+      - name: Train and evaluate direct probability challengers
+        run: |
+          set -o pipefail
+          mkdir -p audit
+          python research/direct_threshold_v01.py --raw data/filtered --verified verified/scoreboard_finals.csv --output probability-research | tee audit/probabilities.txt
+      - name: Export research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-direct-probability-research
+          path: |
+            probability-research/
+            audit/
+            data/coverage.json
+            data/raw/manifest.json
+          if-no-files-found: warn
