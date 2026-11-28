@@ -1,0 +1,219 @@
+{
+  "run_id": 46168102680,
+  "artifact_id": 15272452576,
+  "report": {
+    "status": "research_only",
+    "protocol": "Score-only Elo. Choose config by 2018-2024 log loss (2014-17 warm-up), fit calibration and margin residual distribution on 2025, evaluate 2026. Updates delayed 24h. Latest-vintage reciprocal scores not independently final-verified. 2026 test reused; no odds or price profitability.",
+    "configs": [
+      {
+        "config": [
+          55,
+          48,
+          0.7,
+          10
+        ],
+        "train_log_loss": 0.5740266505476751
+      },
+      {
+        "config": [
+          35,
+          32,
+          0.85,
+          7
+        ],
+        "train_log_loss": 0.5756097694962146
+      },
+      {
+        "config": [
+          55,
+          32,
+          0.7,
+          7
+        ],
+        "train_log_loss": 0.5841340248888365
+      },
+      {
+        "config": [
+          80,
+          32,
+          0.65,
+          7
+        ],
+        "train_log_loss": 0.5849764380895094
+      },
+      {
+        "config": [
+          55,
+          24,
+          0.7,
+          0
+        ],
+        "train_log_loss": 0.5905822895435685
+      }
+    ],
+    "chosen": [
+      55,
+      48,
+      0.7,
+      10
+    ],
+    "winner_raw": {
+      "n": 838,
+      "brier": 0.1924914541496292,
+      "log_loss": 0.5719912796820233,
+      "accuracy": 0.7315035799522673
+    },
+    "winner_calibrated": {
+      "n": 838,
+      "brier": 0.1777088479651435,
+      "log_loss": 0.5341762990887048,
+      "accuracy": 0.7279236276849642
+    },
+    "margin_rmse": 19.31576229017382,
+    "all_thresholds": {
+      "anchor_empirical": {
+        "n": 7542,
+        "brier": 0.1247127321629745,
+        "log_loss": 0.38319258062472983,
+        "accuracy": 0.8186157517899761
+      },
+      "logistic_calibrated": {
+        "n": 7542,
+        "brier": 0.12623423271006362,
+        "log_loss": 0.38855360006520406,
+        "accuracy": 0.8158313444709626
+      },
+      "gradient_boosting_calibrated": {
+        "n": 7542,
+        "brier": 0.12559706068646645,
+        "log_loss": 0.3872950381044588,
+        "accuracy": 0.8158313444709626
+      },
+      "elo_probability": {
+        "n": 7542,
+        "brier": 0.14635553860033587,
+        "log_loss": 0.4476754311662032,
+        "accuracy": 0.784937682312384
+      }
+    },
+    "winner_matched": {
+      "anchor_empirical": {
+        "n": 838,
+        "brier": 0.16040369219568493,
+        "log_loss": 0.47759055287145785,
+        "accuracy": 0.7589498806682577
+      },
+      "logistic_calibrated": {
+        "n": 838,
+        "brier": 0.16201247044590308,
+        "log_loss": 0.48454008972614354,
+        "accuracy": 0.7589498806682577
+      },
+      "gradient_boosting_calibrated": {
+        "n": 838,
+        "brier": 0.16343339424651354,
+        "log_loss": 0.48623132666883495,
+        "accuracy": 0.7505966587112172
+      },
+      "elo_probability": {
+        "n": 838,
+        "brier": 0.1777088479651435,
+        "log_loss": 0.5341762990887048,
+        "accuracy": 0.7279236276849642
+      }
+    },
+    "spread_matched": {
+      "anchor_empirical": {
+        "n": 6704,
+        "brier": 0.1202513621588857,
+        "log_loss": 0.37139283409388885,
+        "accuracy": 0.826073985680191
+      },
+      "logistic_calibrated": {
+        "n": 6704,
+        "brier": 0.12176195299308368,
+        "log_loss": 0.37655528885758655,
+        "accuracy": 0.8229415274463007
+      },
+      "gradient_boosting_calibrated": {
+        "n": 6704,
+        "brier": 0.12086751899146056,
+        "log_loss": 0.3749280020339118,
+        "accuracy": 0.8239856801909308
+      },
+      "elo_probability": {
+        "n": 6704,
+        "brier": 0.14243637492973488,
+        "log_loss": 0.43686282267589055,
+        "accuracy": 0.7920644391408115
+      }
+    },
+    "scoreboard_matched_winner": {
+      "anchor_empirical": {
+        "n": 447,
+        "brier": 0.16282904070707718,
+        "log_loss": 0.48190991878797973,
+        "accuracy": 0.7494407158836689
+      },
+      "logistic_calibrated": {
+        "n": 447,
+        "brier": 0.1652488301651554,
+        "log_loss": 0.4924082833961921,
+        "accuracy": 0.7472035794183445
+      },
+      "gradient_boosting_calibrated": {
+        "n": 447,
+        "brier": 0.16568361771137877,
+        "log_loss": 0.49049369811724136,
+        "accuracy": 0.7539149888143176
+      },
+      "elo_probability": {
+        "n": 447,
+        "brier": 0.17309275124908846,
+        "log_loss": 0.5209923371819238,
+        "accuracy": 0.7315436241610739
+      }
+    },
+    "scoreboard_matched_spread": {
+      "anchor_empirical": {
+        "n": 3576,
+        "brier": 0.11879869068273842,
+        "log_loss": 0.36627285800884307,
+        "accuracy": 0.8263422818791947
+      },
+      "logistic_calibrated": {
+        "n": 3576,
+        "brier": 0.1210540792585738,
+        "log_loss": 0.37398447138299773,
+        "accuracy": 0.8218680089485458
+      },
+      "gradient_boosting_calibrated": {
+        "n": 3576,
+        "brier": 0.11927335176452551,
+        "log_loss": 0.36960890849622613,
+        "accuracy": 0.8249440715883669
+      },
+      "elo_probability": {
+        "n": 3576,
+        "brier": 0.13350394963751908,
+        "log_loss": 0.41257495373076664,
+        "accuracy": 0.805648769574944
+      }
+    },
+    "calibration": {
+      "winner_intercept": [
+        -0.09056521130984585
+      ],
+      "winner_coefficient": [
+        [
+          5.019684042775561
+        ]
+      ],
+      "margin_intercept": -0.5733647545579608,
+      "margin_coefficient": [
+        56.45741389771213
+      ]
+    }
+  },
+  "decision": "Research only. No production promotion; assess same-game metrics and scope limitations."
+}
