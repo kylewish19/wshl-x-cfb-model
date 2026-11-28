@@ -133,12 +133,16 @@ def forecasts(tables,models):
     return result
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--date",default="");ap.add_argument("--raw",required=True);ap.add_argument("--direct",required=True);ap.add_argument("--reference",required=True);ap.add_argument("--yardage",required=True);ap.add_argument("--output",required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--date",default="");ap.add_argument("--event-ids",default="",help="Comma-separated exact ESPN event IDs; empty uses eligible feed slate");ap.add_argument("--raw",required=True);ap.add_argument("--direct",required=True);ap.add_argument("--reference",required=True);ap.add_argument("--yardage",required=True);ap.add_argument("--output",required=True);a=ap.parse_args()
     out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
     date=a.date or now().astimezone(ZoneInfo("America/New_York")).date().isoformat()
     if date!=now().astimezone(ZoneInfo("America/New_York")).date().isoformat():raise ValueError("initial pilot limited to current Eastern date")
     first,meta1=fetch_schedule(date);started=now()
-    skipped=[{"event_id":g["event_id"],"reason":eligible(g,started)} for g in first.values() if eligible(g,started)]
+    wanted=[int(s.strip()) for s in a.event_ids.split(",") if s.strip()]
+    if len(wanted)!=len(set(wanted)):raise ValueError("duplicate requested event ID")
+    missing=[{"event_id":gid,"reason":"requested game absent from scoreboard feed"} for gid in wanted if gid not in first]
+    if wanted:first={gid:first[gid] for gid in wanted if gid in first}
+    skipped=missing+[{"event_id":g["event_id"],"reason":eligible(g,started)} for g in first.values() if eligible(g,started)]
     events=[g for g in first.values() if eligible(g,started) is None]
     manifest=ingest_sportsdataverse_cfb(range(2014,2027),a.raw,ref=REF)
     assert all(v["status"]=="ok" for v in manifest["datasets"].values())
@@ -163,7 +167,7 @@ def main():
     predictions=[x for x in predictions if x["event_id"] in ids]
     registry=json.loads(REGISTRY.read_text())
     a0={"registry_version":registry["version"],"frozen_at":frozen.isoformat(),"predictions":predictions}
-    manifest_out={"status":"shadow_only","date":date,"source_ref":REF,"history_cutoff":str(HISTORY_CUTOFF),"history_games_2026":838,"unreconciled_history_games":391,"schedule_first":meta1,"schedule_recheck":meta2,"supported_games":keep,"skipped":skipped,"artifact_file_sha256":{x.name:digest(x) for x in paths},"stage_a_sha256":sha(a0),"probability_rows":len(predictions),"limitations":["No live odds or official selections. Fixed pinned history, no new game outcomes; 391 source-only games unresolved. Exact evaluated thresholds only. No simulation of untested lines; analytic empirical CDF/direct probabilities. Future slate limited to FBS scoreboard and exact FPI rows. No claim of full slate coverage."]}
+    manifest_out={"status":"shadow_only","date":date,"source_ref":REF,"history_cutoff":str(HISTORY_CUTOFF),"requested_event_ids":wanted,"history_games_2026":838,"unreconciled_history_games":391,"schedule_first":meta1,"schedule_recheck":meta2,"supported_games":keep,"skipped":skipped,"artifact_file_sha256":{x.name:digest(x) for x in paths},"stage_a_sha256":sha(a0),"probability_rows":len(predictions),"limitations":["No live odds or official selections. Fixed pinned history, no new game outcomes; 391 source-only games unresolved. Exact evaluated thresholds only. No simulation of untested lines; analytic empirical CDF/direct probabilities. Future slate limited to FBS scoreboard and exact FPI rows. No claim of full slate coverage."]}
     (out/"stage_a.json").write_text(json.dumps(a0,indent=2,allow_nan=False)+"\n")
     (out/"manifest.json").write_text(json.dumps(manifest_out,indent=2,allow_nan=False)+"\n")
     print(json.dumps(manifest_out,indent=2,allow_nan=False),flush=True)
