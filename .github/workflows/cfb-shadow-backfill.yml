@@ -1,0 +1,82 @@
+name: CFB recovered shadow backfill
+on:
+  push:
+    paths:
+      - cfb-source-2026-11-28.zip
+  workflow_dispatch:
+    inputs:
+      upstream_sha:
+        description: "Optional pinned SportsDataverse commit SHA"
+        required: false
+        default: ""
+      cutoff:
+        description: "Exclusive UTC kickoff cutoff"
+        required: true
+        default: "2026-11-28T05:00:00Z"
+      minimum_games:
+        description: "Provisional minimum number of 2026 games"
+        required: true
+        default: "500"
+permissions:
+  contents: read
+jobs:
+  train-shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SOURCE_SHA: ${{ inputs.upstream_sha || '' }}
+      CUTOFF: ${{ inputs.cutoff || '2026-11-28T05:00:00Z' }}
+      MINIMUM_GAMES: ${{ inputs.minimum_games || '500' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify recovered code and unpack
+        run: |
+          echo "3d7eb8d6a795bc6cf056739935af2e4e75b3c59b4faffac6c344c5e15864ec53  cfb-source-2026-11-28.zip" | sha256sum -c -
+          unzip -q cfb-source-2026-11-28.zip -d recovered
+      - name: Install original dependencies
+        run: |
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scikit-learn==1.8.0' 'pyarrow==22.0.0' 'scipy==1.16.3' 'joblib==1.5.2'
+          python -m pip install -e 'recovered[dev]'
+          python -m pip freeze > dependency-versions.txt
+      - name: Run recovered tests
+        working-directory: recovered
+        run: |
+          mkdir -p ../audit
+          set -o pipefail
+          python -m pytest -q | tee ../audit/test-results.txt
+      - name: Resolve immutable source revision
+        run: |
+          sha="$SOURCE_SHA"
+          if [ -z "$sha" ]; then
+            sha=$(git ls-remote https://github.com/sportsdataverse/cfbfastR-cfb-data.git refs/heads/main | cut -f1)
+          fi
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          printf '%s\n' "$sha" > audit/source-sha.txt
+          printf 'PINNED_REF=%s\n' "$sha" >> "$GITHUB_ENV"
+      - name: Backfill and retrain shadow models only
+        working-directory: recovered
+        run: |
+          set -o pipefail
+          python scripts/backfill_cfb_shadow.py --ref "$PINNED_REF" --cutoff "$CUTOFF" --min-2026-games "$MINIMUM_GAMES" --output ../shadow-run | tee ../audit/training-log.txt
+      - name: Upload audit even if blocked
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-backfill-audit
+          path: |
+            audit/
+            dependency-versions.txt
+            shadow-run/raw/manifest.json
+            shadow-run/coverage.json
+            shadow-run/training_report.json
+          if-no-files-found: warn
+      - name: Upload trained shadow artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-shadow-models
+          path: shadow-run/shadow_models/
+          if-no-files-found: error
