@@ -1,0 +1,57 @@
+name: CFB matched 2026 validation
+on:
+  push:
+    paths:
+      - .github/workflows/cfb-matched-validation.yml
+      - research/evaluate_2026_matched.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify and install original source
+        run: |
+          echo "3d7eb8d6a795bc6cf056739935af2e4e75b3c59b4faffac6c344c5e15864ec53  cfb-source-2026-11-28.zip" | sha256sum -c -
+          unzip -q cfb-source-2026-11-28.zip -d recovered
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scikit-learn==1.8.0' 'pyarrow==22.0.0' 'scipy==1.16.3' 'joblib==1.5.2'
+          python -m pip install -e 'recovered[dev]'
+          mkdir -p audit
+          python -m pip freeze > audit/dependencies.txt
+      - name: Run tests
+        working-directory: recovered
+        run: |
+          set -o pipefail
+          python -m pytest -q | tee ../audit/tests.txt
+      - name: Rebuild pinned data and original training tables
+        working-directory: recovered
+        run: |
+          set -o pipefail
+          python scripts/backfill_cfb_shadow.py --ref 4328931c1480da2ede1281a0a6417c4b988a207c --cutoff 2026-11-28T05:00:00Z --min-2026-games 500 --output ../validation-data | tee ../audit/backfill.txt
+          cat ../validation-data/coverage.json
+      - name: Matched out-of-time evaluation
+        run: |
+          set -o pipefail
+          PYTHONPATH=recovered/scripts python research/evaluate_2026_matched.py --processed validation-data/processed --output matched-report | tee audit/matched.txt
+      - name: Preserve reports even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-matched-validation
+          path: |
+            audit/
+            matched-report/
+            validation-data/coverage.json
+            validation-data/raw/manifest.json
+            validation-data/training_report.json
+          if-no-files-found: warn
