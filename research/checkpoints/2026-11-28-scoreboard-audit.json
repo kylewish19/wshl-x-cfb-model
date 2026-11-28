@@ -1,0 +1,15 @@
+{
+  "run_id": 46167423757,
+  "artifact_id": 15271894158,
+  "source_ref": "4328931c1480da2ede1281a0a6417c4b988a207c",
+  "cutoff": "2026-11-28T05:00:00Z",
+  "source_games": 838,
+  "scoreboard_finals": 447,
+  "matched": 447,
+  "missing_from_source": 0,
+  "score_or_team_mismatches": 0,
+  "source_only": 391,
+  "failed_dates": 0,
+  "source_layers_available": 5,
+  "decision": "Cross-feed audit passed on retrieved scoreboard subset only; 391 source-only games remain unresolved. No production promotion. Direct classifiers will report the matched subset separately."
+}
