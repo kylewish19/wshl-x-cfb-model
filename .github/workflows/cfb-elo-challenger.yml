@@ -1,0 +1,49 @@
+name: CFB standalone Elo challenger
+on:
+  push:
+    paths:
+      - .github/workflows/cfb-elo-challenger.yml
+      - research/elo_challenger_v01.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  elo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify recovered source and install
+        run: |
+          echo "3d7eb8d6a795bc6cf056739935af2e4e75b3c59b4faffac6c344c5e15864ec53  cfb-source-2026-11-28.zip" | sha256sum -c -
+          unzip -q cfb-source-2026-11-28.zip -d recovered
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scikit-learn==1.8.0' 'pyarrow==22.0.0' 'scipy==1.16.3' 'joblib==1.5.2'
+          python -m pip install -e recovered
+      - name: Retrieve frozen classifier predictions
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-direct-probability-research
+          run-id: 46167607282
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Evaluate standalone Elo
+        run: |
+          set -o pipefail
+          mkdir -p elo-audit
+          python research/elo_challenger_v01.py --raw data/raw --ref 4328931c1480da2ede1281a0a6417c4b988a207c --cutoff 2026-11-28T05:00:00Z --frozen frozen/probability-research --output elo-audit | tee elo-audit/log.txt
+      - name: Preserve research results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-elo-research
+          path: |
+            elo-audit/
+            data/raw/manifest.json
+          if-no-files-found: warn
