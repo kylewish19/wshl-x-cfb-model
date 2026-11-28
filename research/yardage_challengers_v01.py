@@ -18,6 +18,7 @@ def metric(y,p):
     e=y-p
     return {"n":len(y),"rmse":float(np.sqrt(np.mean(e**2))),"mae":float(np.mean(abs(e))),"bias":float(np.mean(p-y))}
 def probmetric(y,p):
+    y=np.asarray(y,dtype=float)
     p=np.clip(p,1e-6,1-1e-6)
     return {"n":int(y.size),"brier":float(np.mean((y-p)**2)),"log_loss":float(np.mean(-y*np.log(p)-(1-y)*np.log(1-p))),"accuracy":float(np.mean((p>=.5)==y))}
 def empirical(res,p):
