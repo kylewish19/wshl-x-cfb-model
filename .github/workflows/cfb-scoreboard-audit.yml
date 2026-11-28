@@ -1,0 +1,38 @@
+name: CFB 2026 scoreboard reconciliation
+on:
+  push:
+    paths:
+      - .github/workflows/cfb-scoreboard-audit.yml
+      - research/audit_2026_scoreboard.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify source and install
+        run: |
+          echo "3d7eb8d6a795bc6cf056739935af2e4e75b3c59b4faffac6c344c5e15864ec53  cfb-source-2026-11-28.zip" | sha256sum -c -
+          unzip -q cfb-source-2026-11-28.zip -d recovered
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scikit-learn==1.8.0' 'pyarrow==22.0.0' 'scipy==1.16.3' 'joblib==1.5.2'
+          python -m pip install -e recovered
+      - name: Reconcile pinned source against completed FBS scoreboard games
+        run: |
+          python research/audit_2026_scoreboard.py --ref 4328931c1480da2ede1281a0a6417c4b988a207c --cutoff 2026-11-28T05:00:00Z --output coverage-audit
+      - name: Preserve coverage results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-scoreboard-audit
+          path: |
+            coverage-audit/coverage_reconciliation.json
+            coverage-audit/scoreboard_finals.csv
+            coverage-audit/source/manifest.json
+            coverage-audit/scoreboard/
+          if-no-files-found: warn
