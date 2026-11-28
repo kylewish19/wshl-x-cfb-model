@@ -10,6 +10,7 @@ on:
       stage_a_run:
         description: "Completed Stage A workflow run ID"
         required: true
+        default: "46171539437"
         type: string
 permissions:
   contents: read
@@ -18,6 +19,9 @@ jobs:
   grade:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      FREEZE_RUN: ${{ inputs.stage_a_run || '46171539437' }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,19 +29,21 @@ jobs:
           python-version: "3.12"
       - name: Run grading unit tests
         run: python -m unittest discover -s research -p test_prospective_grade_v01.py -v
+      - name: Verify successful Stage A provenance
+        run: |
+          [[ "$FREEZE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FREEZE_RUN" --jq 'select(.conclusion=="success" and .path==".github/workflows/cfb-prospective-stage-a.yml") | .id' | grep -Fx "$FREEZE_RUN"
       - name: Download frozen Stage A card
-        if: github.event_name == 'workflow_dispatch'
         uses: actions/download-artifact@v4
         with:
           name: cfb-prospective-stage-a
-          run-id: ${{ inputs.stage_a_run }}
+          run-id: ${{ env.FREEZE_RUN }}
           github-token: ${{ github.token }}
           path: frozen
       - name: Grade completed games only
-        if: github.event_name == 'workflow_dispatch'
         run: python research/prospective_grade_v01.py --stage-a frozen/stage-a/stage_a.json --manifest frozen/stage-a/manifest.json --output grading
       - name: Export grading report
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cfb-prospective-grading
