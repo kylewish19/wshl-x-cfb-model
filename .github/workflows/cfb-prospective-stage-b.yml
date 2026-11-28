@@ -1,0 +1,66 @@
+name: CFB prospective Stage B
+on:
+  push:
+    paths:
+      - .github/workflows/cfb-prospective-stage-b.yml
+      - research/prospective_stage_b_v01.py
+  workflow_dispatch:
+    inputs:
+      stage_a_run:
+        description: "Completed Stage A run ID"
+        required: true
+        default: "46171539437"
+        type: string
+      quotes_json:
+        description: "JSON array of captured FanDuel quotes; no personal data"
+        required: true
+        default: "[]"
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  price:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FREEZE_RUN: ${{ inputs.stage_a_run || '46171539437' }}
+      QUOTES_JSON: ${{ inputs.quotes_json || '[]' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify source workflow and successful conclusion
+        run: |
+          [[ "$FREEZE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FREEZE_RUN" --jq 'select(.conclusion=="success" and .path==".github/workflows/cfb-prospective-stage-a.yml") | .id' | grep -Fx "$FREEZE_RUN"
+      - name: Test price and grading prerequisites
+        run: |
+          python -m unittest discover -s research -p test_shadow_price_gate_v01.py -v
+          python -m unittest discover -s research -p test_prospective_grade_v01.py -v
+      - name: Download frozen prediction artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-prospective-stage-a
+          run-id: ${{ env.FREEZE_RUN }}
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Validate freeze and captured odds
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          q=json.loads(os.environ["QUOTES_JSON"])
+          if not isinstance(q,list):raise ValueError("expected list")
+          Path("quotes.json").write_text(json.dumps(q))
+          PY
+          python research/prospective_stage_b_v01.py --stage-a frozen/stage-a/stage_a.json --manifest frozen/stage-a/manifest.json --quotes quotes.json --output stage-b
+      - name: Preserve Stage B research report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-prospective-stage-b
+          path: stage-b/
+          if-no-files-found: warn
