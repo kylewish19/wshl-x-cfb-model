@@ -1,0 +1,40 @@
+name: CFB consensus diagnostics
+on:
+  push:
+    paths:
+      - .github/workflows/cfb-consensus-diagnostics.yml
+      - research/consensus_diagnostics_v01.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consensus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install analysis dependencies
+        run: python -m pip install 'numpy==2.3.5' 'pandas==2.2.3'
+      - name: Retrieve frozen direct-classifier forecasts
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-direct-probability-research
+          run-id: 46167607282
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Evaluate fixed consensus and agreement rules
+        run: |
+          set -o pipefail
+          mkdir -p consensus-audit
+          python research/consensus_diagnostics_v01.py --input frozen/probability-research --output consensus-audit | tee consensus-audit/log.txt
+      - name: Export consensus diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-consensus-diagnostics
+          path: consensus-audit/
+          if-no-files-found: warn
