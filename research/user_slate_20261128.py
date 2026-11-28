@@ -44,11 +44,22 @@ def expanded_schedule(date):
                 header=json.loads(raw2)["header"]; sc=header["competitions"][0]
                 ss={x["homeAway"]:x for x in sc["competitors"]}
                 if str(header["id"])!=str(gid) or (int(ss["away"]["id"]),int(ss["home"]["id"]))!=(away,home) or pd.Timestamp(sc["date"])!=kickoff:raise ValueError("summary mismatch")
-                state=sc["status"]["type"]; season=header.get("season",e.get("season",{})); week=header.get("week",e.get("week",{})).get("number")
-                if week is None:week=sc.get("week",{}).get("number")
-                # Week is independently documented for this specific date; season metadata required.
-                if week is None and date==DATE:week=13
-                event={"event_id":gid,"kickoff":kickoff.isoformat(),"home_id":home,"away_id":away,"home_name":sides["home"]["team"]["displayName"],"away_name":sides["away"]["team"]["displayName"],"neutral_site":sc.get("neutralSite",c.get("neutralSite")),"season":season.get("year"),"season_type":season.get("type"),"week":week,"state":state.get("state"),"completed":state.get("completed"),"status_name":state.get("name")}
+                state=sc["status"]["type"]
+                def number(value,key):
+                    if isinstance(value,dict):value=value.get(key)
+                    if isinstance(value,dict):value=value.get("id",value.get("number"))
+                    try:return int(value)
+                    except (ValueError,TypeError):return None
+                season=header.get("season",e.get("season",{}))
+                year=number(season,"year") if isinstance(season,dict) else number(schedule.get("season",{}),"year")
+                season_type=number(season,"type") if isinstance(season,dict) else number(season,"type")
+                if year is None:year=number(e.get("season",{}),"year")
+                if year is None:year=number(schedule.get("season",{}),"year")
+                if season_type is None:season_type=number(e.get("seasonType",schedule.get("season",{})),"type")
+                if season_type is None:season_type=number(e.get("season",{}),"type")
+                week=number(header.get("week",e.get("week",{})),"number")
+                if week is None:week=number(sc.get("week",{}),"number")
+                event={"event_id":gid,"kickoff":kickoff.isoformat(),"home_id":home,"away_id":away,"home_name":sides["home"]["team"]["displayName"],"away_name":sides["away"]["team"]["displayName"],"neutral_site":sc.get("neutralSite",c.get("neutralSite")),"season":year,"season_type":season_type,"week":week,"state":state.get("state"),"completed":state.get("completed"),"status_name":state.get("name")}
                 return event,{"matchup":label,"schedule_url":url,"summary_url":summary_url,"schedule_sha256":hashlib.sha256(raw).hexdigest(),"summary_sha256":hashlib.sha256(raw2).hexdigest(),"retrieved_at":now().isoformat()}
             return None,{"matchup":label,"reason":"not found in team schedule"}
         except Exception as exc:return None,{"matchup":label,"reason":repr(exc)}
