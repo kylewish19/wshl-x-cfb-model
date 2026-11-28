@@ -1,0 +1,1200 @@
+{
+  "run_id": 46171013332,
+  "artifacts": [
+    {
+      "id": 15273263258,
+      "digest": "sha256:42f6e6d7fb34a902045a746076421db04d87c7d20475bc847910353f7ad0dc9f",
+      "name": "cfb-yardage-research"
+    }
+  ],
+  "report": {
+    "status": "research_only",
+    "protocol": "2014-24 train, 2025 calibration, 2026 test, same rows for all candidates; original refit not archived binary; synthetic thresholds; latest-vintage features; reused holdout. No profit claim.",
+    "rows": {
+      "train": 18625,
+      "calibration": 1912,
+      "test": 1676,
+      "scoreboard_subset": 894
+    },
+    "compact_features": [
+      "is_home",
+      "neutral_site",
+      "rest_days",
+      "prior_games",
+      "season_prior_games",
+      "fpi_predicted_margin",
+      "fpi_win_probability",
+      "points_for_pregame_mean_3",
+      "points_for_pregame_mean_5",
+      "points_for_pregame_mean_8",
+      "points_for_pregame_ewm",
+      "points_allowed_pregame_mean_3",
+      "points_allowed_pregame_mean_5",
+      "points_allowed_pregame_mean_8",
+      "points_allowed_pregame_ewm",
+      "total_offense_yards_pregame_mean_3",
+      "total_offense_yards_pregame_mean_5",
+      "total_offense_yards_pregame_mean_8",
+      "total_offense_yards_pregame_ewm",
+      "total_yards_allowed_pregame_mean_3",
+      "total_yards_allowed_pregame_mean_5",
+      "total_yards_allowed_pregame_mean_8",
+      "total_yards_allowed_pregame_ewm",
+      "passing_yards_pregame_mean_3",
+      "passing_yards_pregame_mean_5",
+      "passing_yards_pregame_mean_8",
+      "passing_yards_pregame_ewm",
+      "passing_yards_allowed_pregame_mean_3",
+      "passing_yards_allowed_pregame_mean_5",
+      "passing_yards_allowed_pregame_mean_8",
+      "passing_yards_allowed_pregame_ewm",
+      "rushing_yards_pregame_mean_3",
+      "rushing_yards_pregame_mean_5",
+      "rushing_yards_pregame_mean_8",
+      "rushing_yards_pregame_ewm",
+      "rushing_yards_allowed_pregame_mean_3",
+      "rushing_yards_allowed_pregame_mean_5",
+      "rushing_yards_allowed_pregame_mean_8",
+      "rushing_yards_allowed_pregame_ewm",
+      "plays_pregame_mean_3",
+      "plays_pregame_mean_5",
+      "plays_pregame_mean_8",
+      "plays_pregame_ewm",
+      "yards_per_play_pregame_mean_3",
+      "yards_per_play_pregame_mean_5",
+      "yards_per_play_pregame_mean_8",
+      "yards_per_play_pregame_ewm",
+      "success_rate_pregame_mean_3",
+      "success_rate_pregame_mean_5",
+      "success_rate_pregame_mean_8",
+      "success_rate_pregame_ewm",
+      "success_rate_allowed_pregame_mean_3",
+      "success_rate_allowed_pregame_mean_5",
+      "success_rate_allowed_pregame_mean_8",
+      "success_rate_allowed_pregame_ewm",
+      "explosive_play_rate_pregame_mean_3",
+      "explosive_play_rate_pregame_mean_5",
+      "explosive_play_rate_pregame_mean_8",
+      "explosive_play_rate_pregame_ewm",
+      "explosive_play_rate_allowed_pregame_mean_3",
+      "explosive_play_rate_allowed_pregame_mean_5",
+      "explosive_play_rate_allowed_pregame_mean_8",
+      "explosive_play_rate_allowed_pregame_ewm",
+      "early_down_success_rate_pregame_mean_3",
+      "early_down_success_rate_pregame_mean_5",
+      "early_down_success_rate_pregame_mean_8",
+      "early_down_success_rate_pregame_ewm",
+      "third_down_success_rate_pregame_mean_3",
+      "third_down_success_rate_pregame_mean_5",
+      "third_down_success_rate_pregame_mean_8",
+      "third_down_success_rate_pregame_ewm",
+      "red_zone_success_rate_pregame_mean_3",
+      "red_zone_success_rate_pregame_mean_5",
+      "red_zone_success_rate_pregame_mean_8",
+      "red_zone_success_rate_pregame_ewm",
+      "havoc_rate_pregame_mean_3",
+      "havoc_rate_pregame_mean_5",
+      "havoc_rate_pregame_mean_8",
+      "havoc_rate_pregame_ewm",
+      "turnovers_pregame_mean_3",
+      "turnovers_pregame_mean_5",
+      "turnovers_pregame_mean_8",
+      "turnovers_pregame_ewm",
+      "line_yards_per_carry_pregame_mean_3",
+      "line_yards_per_carry_pregame_mean_5",
+      "line_yards_per_carry_pregame_mean_8",
+      "line_yards_per_carry_pregame_ewm",
+      "points_for_season_pregame_mean_3",
+      "points_for_season_pregame_mean_5",
+      "points_for_season_pregame_ewm",
+      "points_allowed_season_pregame_mean_3",
+      "points_allowed_season_pregame_mean_5",
+      "points_allowed_season_pregame_ewm",
+      "total_offense_yards_season_pregame_mean_3",
+      "total_offense_yards_season_pregame_mean_5",
+      "total_offense_yards_season_pregame_ewm",
+      "total_yards_allowed_season_pregame_mean_3",
+      "total_yards_allowed_season_pregame_mean_5",
+      "total_yards_allowed_season_pregame_ewm",
+      "passing_yards_season_pregame_mean_3",
+      "passing_yards_season_pregame_mean_5",
+      "passing_yards_season_pregame_ewm",
+      "passing_yards_allowed_season_pregame_mean_3",
+      "passing_yards_allowed_season_pregame_mean_5",
+      "passing_yards_allowed_season_pregame_ewm",
+      "rushing_yards_season_pregame_mean_3",
+      "rushing_yards_season_pregame_mean_5",
+      "rushing_yards_season_pregame_ewm",
+      "rushing_yards_allowed_season_pregame_mean_3",
+      "rushing_yards_allowed_season_pregame_mean_5",
+      "rushing_yards_allowed_season_pregame_ewm",
+      "plays_season_pregame_mean_3",
+      "plays_season_pregame_mean_5",
+      "plays_season_pregame_ewm",
+      "yards_per_play_season_pregame_mean_3",
+      "yards_per_play_season_pregame_mean_5",
+      "yards_per_play_season_pregame_ewm",
+      "success_rate_season_pregame_mean_3",
+      "success_rate_season_pregame_mean_5",
+      "success_rate_season_pregame_ewm",
+      "success_rate_allowed_season_pregame_mean_3",
+      "success_rate_allowed_season_pregame_mean_5",
+      "success_rate_allowed_season_pregame_ewm",
+      "explosive_play_rate_season_pregame_mean_3",
+      "explosive_play_rate_season_pregame_mean_5",
+      "explosive_play_rate_season_pregame_ewm",
+      "explosive_play_rate_allowed_season_pregame_mean_3",
+      "explosive_play_rate_allowed_season_pregame_mean_5",
+      "explosive_play_rate_allowed_season_pregame_ewm",
+      "early_down_success_rate_season_pregame_mean_3",
+      "early_down_success_rate_season_pregame_mean_5",
+      "early_down_success_rate_season_pregame_ewm",
+      "third_down_success_rate_season_pregame_mean_3",
+      "third_down_success_rate_season_pregame_mean_5",
+      "third_down_success_rate_season_pregame_ewm",
+      "red_zone_success_rate_season_pregame_mean_3",
+      "red_zone_success_rate_season_pregame_mean_5",
+      "red_zone_success_rate_season_pregame_ewm",
+      "havoc_rate_season_pregame_mean_3",
+      "havoc_rate_season_pregame_mean_5",
+      "havoc_rate_season_pregame_ewm",
+      "turnovers_season_pregame_mean_3",
+      "turnovers_season_pregame_mean_5",
+      "turnovers_season_pregame_ewm",
+      "line_yards_per_carry_season_pregame_mean_3",
+      "line_yards_per_carry_season_pregame_mean_5",
+      "line_yards_per_carry_season_pregame_ewm",
+      "opponent_fpi_predicted_margin",
+      "opponent_fpi_win_probability",
+      "opponent_prior_games",
+      "opponent_season_prior_games",
+      "opponent_rest_days",
+      "opponent_points_for_pregame_mean_3",
+      "opponent_points_for_pregame_mean_5",
+      "opponent_points_for_pregame_mean_8",
+      "opponent_points_for_pregame_ewm",
+      "opponent_points_allowed_pregame_mean_3",
+      "opponent_points_allowed_pregame_mean_5",
+      "opponent_points_allowed_pregame_mean_8",
+      "opponent_points_allowed_pregame_ewm",
+      "opponent_total_offense_yards_pregame_mean_3",
+      "opponent_total_offense_yards_pregame_mean_5",
+      "opponent_total_offense_yards_pregame_mean_8",
+      "opponent_total_offense_yards_pregame_ewm",
+      "opponent_total_yards_allowed_pregame_mean_3",
+      "opponent_total_yards_allowed_pregame_mean_5",
+      "opponent_total_yards_allowed_pregame_mean_8",
+      "opponent_total_yards_allowed_pregame_ewm",
+      "opponent_passing_yards_pregame_mean_3",
+      "opponent_passing_yards_pregame_mean_5",
+      "opponent_passing_yards_pregame_mean_8",
+      "opponent_passing_yards_pregame_ewm",
+      "opponent_passing_yards_allowed_pregame_mean_3",
+      "opponent_passing_yards_allowed_pregame_mean_5",
+      "opponent_passing_yards_allowed_pregame_mean_8",
+      "opponent_passing_yards_allowed_pregame_ewm",
+      "opponent_rushing_yards_pregame_mean_3",
+      "opponent_rushing_yards_pregame_mean_5",
+      "opponent_rushing_yards_pregame_mean_8",
+      "opponent_rushing_yards_pregame_ewm",
+      "opponent_rushing_yards_allowed_pregame_mean_3",
+      "opponent_rushing_yards_allowed_pregame_mean_5",
+      "opponent_rushing_yards_allowed_pregame_mean_8",
+      "opponent_rushing_yards_allowed_pregame_ewm",
+      "opponent_plays_pregame_mean_3",
+      "opponent_plays_pregame_mean_5",
+      "opponent_plays_pregame_mean_8",
+      "opponent_plays_pregame_ewm",
+      "opponent_yards_per_play_pregame_mean_3",
+      "opponent_yards_per_play_pregame_mean_5",
+      "opponent_yards_per_play_pregame_mean_8",
+      "opponent_yards_per_play_pregame_ewm",
+      "opponent_success_rate_pregame_mean_3",
+      "opponent_success_rate_pregame_mean_5",
+      "opponent_success_rate_pregame_mean_8",
+      "opponent_success_rate_pregame_ewm",
+      "opponent_success_rate_allowed_pregame_mean_3",
+      "opponent_success_rate_allowed_pregame_mean_5",
+      "opponent_success_rate_allowed_pregame_mean_8",
+      "opponent_success_rate_allowed_pregame_ewm",
+      "opponent_explosive_play_rate_pregame_mean_3",
+      "opponent_explosive_play_rate_pregame_mean_5",
+      "opponent_explosive_play_rate_pregame_mean_8",
+      "opponent_explosive_play_rate_pregame_ewm",
+      "opponent_explosive_play_rate_allowed_pregame_mean_3",
+      "opponent_explosive_play_rate_allowed_pregame_mean_5",
+      "opponent_explosive_play_rate_allowed_pregame_mean_8",
+      "opponent_explosive_play_rate_allowed_pregame_ewm",
+      "opponent_early_down_success_rate_pregame_mean_3",
+      "opponent_early_down_success_rate_pregame_mean_5",
+      "opponent_early_down_success_rate_pregame_mean_8",
+      "opponent_early_down_success_rate_pregame_ewm",
+      "opponent_third_down_success_rate_pregame_mean_3",
+      "opponent_third_down_success_rate_pregame_mean_5",
+      "opponent_third_down_success_rate_pregame_mean_8",
+      "opponent_third_down_success_rate_pregame_ewm",
+      "opponent_red_zone_success_rate_pregame_mean_3",
+      "opponent_red_zone_success_rate_pregame_mean_5",
+      "opponent_red_zone_success_rate_pregame_mean_8",
+      "opponent_red_zone_success_rate_pregame_ewm",
+      "opponent_havoc_rate_pregame_mean_3",
+      "opponent_havoc_rate_pregame_mean_5",
+      "opponent_havoc_rate_pregame_mean_8",
+      "opponent_havoc_rate_pregame_ewm",
+      "opponent_turnovers_pregame_mean_3",
+      "opponent_turnovers_pregame_mean_5",
+      "opponent_turnovers_pregame_mean_8",
+      "opponent_turnovers_pregame_ewm",
+      "opponent_line_yards_per_carry_pregame_mean_3",
+      "opponent_line_yards_per_carry_pregame_mean_5",
+      "opponent_line_yards_per_carry_pregame_mean_8",
+      "opponent_line_yards_per_carry_pregame_ewm",
+      "opponent_points_for_season_pregame_mean_3",
+      "opponent_points_for_season_pregame_mean_5",
+      "opponent_points_for_season_pregame_ewm",
+      "opponent_points_allowed_season_pregame_mean_3",
+      "opponent_points_allowed_season_pregame_mean_5",
+      "opponent_points_allowed_season_pregame_ewm",
+      "opponent_total_offense_yards_season_pregame_mean_3",
+      "opponent_total_offense_yards_season_pregame_mean_5",
+      "opponent_total_offense_yards_season_pregame_ewm",
+      "opponent_total_yards_allowed_season_pregame_mean_3",
+      "opponent_total_yards_allowed_season_pregame_mean_5",
+      "opponent_total_yards_allowed_season_pregame_ewm",
+      "opponent_passing_yards_season_pregame_mean_3",
+      "opponent_passing_yards_season_pregame_mean_5",
+      "opponent_passing_yards_season_pregame_ewm",
+      "opponent_passing_yards_allowed_season_pregame_mean_3",
+      "opponent_passing_yards_allowed_season_pregame_mean_5",
+      "opponent_passing_yards_allowed_season_pregame_ewm",
+      "opponent_rushing_yards_season_pregame_mean_3",
+      "opponent_rushing_yards_season_pregame_mean_5",
+      "opponent_rushing_yards_season_pregame_ewm",
+      "opponent_rushing_yards_allowed_season_pregame_mean_3",
+      "opponent_rushing_yards_allowed_season_pregame_mean_5",
+      "opponent_rushing_yards_allowed_season_pregame_ewm",
+      "opponent_plays_season_pregame_mean_3",
+      "opponent_plays_season_pregame_mean_5",
+      "opponent_plays_season_pregame_ewm",
+      "opponent_yards_per_play_season_pregame_mean_3",
+      "opponent_yards_per_play_season_pregame_mean_5",
+      "opponent_yards_per_play_season_pregame_ewm",
+      "opponent_success_rate_season_pregame_mean_3",
+      "opponent_success_rate_season_pregame_mean_5",
+      "opponent_success_rate_season_pregame_ewm",
+      "opponent_success_rate_allowed_season_pregame_mean_3",
+      "opponent_success_rate_allowed_season_pregame_mean_5",
+      "opponent_success_rate_allowed_season_pregame_ewm",
+      "opponent_explosive_play_rate_season_pregame_mean_3",
+      "opponent_explosive_play_rate_season_pregame_mean_5",
+      "opponent_explosive_play_rate_season_pregame_ewm",
+      "opponent_explosive_play_rate_allowed_season_pregame_mean_3",
+      "opponent_explosive_play_rate_allowed_season_pregame_mean_5",
+      "opponent_explosive_play_rate_allowed_season_pregame_ewm",
+      "opponent_early_down_success_rate_season_pregame_mean_3",
+      "opponent_early_down_success_rate_season_pregame_mean_5",
+      "opponent_early_down_success_rate_season_pregame_ewm",
+      "opponent_third_down_success_rate_season_pregame_mean_3",
+      "opponent_third_down_success_rate_season_pregame_mean_5",
+      "opponent_third_down_success_rate_season_pregame_ewm",
+      "opponent_red_zone_success_rate_season_pregame_mean_3",
+      "opponent_red_zone_success_rate_season_pregame_mean_5",
+      "opponent_red_zone_success_rate_season_pregame_ewm",
+      "opponent_havoc_rate_season_pregame_mean_3",
+      "opponent_havoc_rate_season_pregame_mean_5",
+      "opponent_havoc_rate_season_pregame_ewm",
+      "opponent_turnovers_season_pregame_mean_3",
+      "opponent_turnovers_season_pregame_mean_5",
+      "opponent_turnovers_season_pregame_ewm",
+      "opponent_line_yards_per_carry_season_pregame_mean_3",
+      "opponent_line_yards_per_carry_season_pregame_mean_5",
+      "opponent_line_yards_per_carry_season_pregame_ewm"
+    ],
+    "full_2026": {
+      "regression": {
+        "anchor": {
+          "n": 1676,
+          "rmse": 102.54983778403164,
+          "mae": 81.83742105384142,
+          "bias": 2.4361405059047794,
+          "interval_80_coverage": 0.8001193317422435
+        },
+        "original_refit": {
+          "n": 1676,
+          "rmse": 91.79311951192915,
+          "mae": 73.69698704842303,
+          "bias": 4.258840636097517,
+          "interval_80_coverage": 0.7822195704057279
+        },
+        "compact_ridge": {
+          "n": 1676,
+          "rmse": 92.476148900995,
+          "mae": 74.00129173975049,
+          "bias": 3.0878452674837122,
+          "interval_80_coverage": 0.788782816229117
+        },
+        "compact_boost": {
+          "n": 1676,
+          "rmse": 91.76742593224051,
+          "mae": 73.58939874259113,
+          "bias": 0.9617665653870481,
+          "interval_80_coverage": 0.7917661097852029
+        },
+        "compact_blend": {
+          "n": 1676,
+          "rmse": 91.58870527616249,
+          "mae": 73.31300468434344,
+          "bias": 2.0248059164353793,
+          "interval_80_coverage": 0.7834128878281623
+        },
+        "original_compact_blend": {
+          "n": 1676,
+          "rmse": 91.53044678764434,
+          "mae": 73.38476446630449,
+          "bias": 3.1418232762664475,
+          "interval_80_coverage": 0.7822195704057279
+        }
+      },
+      "probability": {
+        "anchor": {
+          "n": 11732,
+          "brier": 0.14601058199622632,
+          "log_loss": 0.44816039800561147,
+          "accuracy": 0.7861404705080123
+        },
+        "original_refit": {
+          "n": 11732,
+          "brier": 0.1306928754290892,
+          "log_loss": 0.4052592895645099,
+          "accuracy": 0.8129048755540402
+        },
+        "compact_ridge": {
+          "n": 11732,
+          "brier": 0.1317508729215293,
+          "log_loss": 0.40883598420167205,
+          "accuracy": 0.8108591885441527
+        },
+        "compact_boost": {
+          "n": 11732,
+          "brier": 0.13095250810952488,
+          "log_loss": 0.4060784579121115,
+          "accuracy": 0.8129901125127855
+        },
+        "compact_blend": {
+          "n": 11732,
+          "brier": 0.13059620146218628,
+          "log_loss": 0.4051340061666434,
+          "accuracy": 0.8130753494715308
+        },
+        "original_compact_blend": {
+          "n": 11732,
+          "brier": 0.1303702716343089,
+          "log_loss": 0.4044005122190532,
+          "accuracy": 0.8142686668939653
+        },
+        "direct_logistic": {
+          "n": 11732,
+          "brier": 0.13183509612402353,
+          "log_loss": 0.4080688731473963,
+          "accuracy": 0.8101772928741903
+        }
+      },
+      "probability_by_threshold": {
+        "anchor": {
+          "249.5": {
+            "n": 1676,
+            "brier": 0.10915417234372131,
+            "log_loss": 0.35740355893503273,
+            "accuracy": 0.8556085918854416
+          },
+          "299.5": {
+            "n": 1676,
+            "brier": 0.16609101482678254,
+            "log_loss": 0.5029834400448345,
+            "accuracy": 0.7577565632458234
+          },
+          "349.5": {
+            "n": 1676,
+            "brier": 0.2020634652524877,
+            "log_loss": 0.5901224036704592,
+            "accuracy": 0.6754176610978521
+          },
+          "399.5": {
+            "n": 1676,
+            "brier": 0.20769201223215644,
+            "log_loss": 0.6023809762832155,
+            "accuracy": 0.6730310262529833
+          },
+          "449.5": {
+            "n": 1676,
+            "brier": 0.169842766730291,
+            "log_loss": 0.5133664429153055,
+            "accuracy": 0.7511933174224343
+          },
+          "499.5": {
+            "n": 1676,
+            "brier": 0.10712772736257777,
+            "log_loss": 0.3519386620038229,
+            "accuracy": 0.8609785202863962
+          },
+          "549.5": {
+            "n": 1676,
+            "brier": 0.060102915225567516,
+            "log_loss": 0.2189273021866092,
+            "accuracy": 0.9289976133651552
+          }
+        },
+        "original_refit": {
+          "249.5": {
+            "n": 1676,
+            "brier": 0.09356829555996397,
+            "log_loss": 0.3111974324098285,
+            "accuracy": 0.8764916467780429
+          },
+          "299.5": {
+            "n": 1676,
+            "brier": 0.1451476207185421,
+            "log_loss": 0.4492260146707378,
+            "accuracy": 0.7917661097852029
+          },
+          "349.5": {
+            "n": 1676,
+            "brier": 0.18234374749960297,
+            "log_loss": 0.5400598512478784,
+            "accuracy": 0.7267303102625299
+          },
+          "399.5": {
+            "n": 1676,
+            "brier": 0.18812426133179416,
+            "log_loss": 0.5536034177660903,
+            "accuracy": 0.7147971360381862
+          },
+          "449.5": {
+            "n": 1676,
+            "brier": 0.15365379777249435,
+            "log_loss": 0.4698346311636141,
+            "accuracy": 0.7768496420047732
+          },
+          "499.5": {
+            "n": 1676,
+            "brier": 0.09658273227923313,
+            "log_loss": 0.3159725209843451,
+            "accuracy": 0.8741050119331742
+          },
+          "549.5": {
+            "n": 1676,
+            "brier": 0.05542967284199363,
+            "log_loss": 0.19692115870907462,
+            "accuracy": 0.9295942720763724
+          }
+        },
+        "compact_ridge": {
+          "249.5": {
+            "n": 1676,
+            "brier": 0.09300385818575933,
+            "log_loss": 0.31368441060446706,
+            "accuracy": 0.8747016706443914
+          },
+          "299.5": {
+            "n": 1676,
+            "brier": 0.14520764199858027,
+            "log_loss": 0.4520696138666077,
+            "accuracy": 0.795346062052506
+          },
+          "349.5": {
+            "n": 1676,
+            "brier": 0.18436970741677872,
+            "log_loss": 0.544846293556674,
+            "accuracy": 0.7231503579952268
+          },
+          "399.5": {
+            "n": 1676,
+            "brier": 0.189924531528223,
+            "log_loss": 0.5578891461276612,
+            "accuracy": 0.7088305489260143
+          },
+          "449.5": {
+            "n": 1676,
+            "brier": 0.1553118941205035,
+            "log_loss": 0.4739151926395316,
+            "accuracy": 0.7762529832935561
+          },
+          "499.5": {
+            "n": 1676,
+            "brier": 0.09776323337154236,
+            "log_loss": 0.3192781649118477,
+            "accuracy": 0.8681384248210023
+          },
+          "549.5": {
+            "n": 1676,
+            "brier": 0.056675243829317816,
+            "log_loss": 0.20016906770491533,
+            "accuracy": 0.9295942720763724
+          }
+        },
+        "compact_boost": {
+          "249.5": {
+            "n": 1676,
+            "brier": 0.09374873576532163,
+            "log_loss": 0.31313860206610045,
+            "accuracy": 0.8764916467780429
+          },
+          "299.5": {
+            "n": 1676,
+            "brier": 0.1457084571619602,
+            "log_loss": 0.4509251798779325,
+            "accuracy": 0.7947494033412887
+          },
+          "349.5": {
+            "n": 1676,
+            "brier": 0.18411204052312388,
+            "log_loss": 0.5444317871499205,
+            "accuracy": 0.7297136038186157
+          },
+          "399.5": {
+            "n": 1676,
+            "brier": 0.1886609730241134,
+            "log_loss": 0.5546264641959019,
+            "accuracy": 0.7076372315035799
+          },
+          "449.5": {
+            "n": 1676,
+            "brier": 0.15432037195885392,
+            "log_loss": 0.47198680050209535,
+            "accuracy": 0.779236276849642
+          },
+          "499.5": {
+            "n": 1676,
+            "brier": 0.09500821431347699,
+            "log_loss": 0.31152535977675977,
+            "accuracy": 0.8735083532219571
+          },
+          "549.5": {
+            "n": 1676,
+            "brier": 0.0551087640198241,
+            "log_loss": 0.1959150118160696,
+            "accuracy": 0.9295942720763724
+          }
+        },
+        "compact_blend": {
+          "249.5": {
+            "n": 1676,
+            "brier": 0.09287332211870056,
+            "log_loss": 0.31085110384170556,
+            "accuracy": 0.8752983293556086
+          },
+          "299.5": {
+            "n": 1676,
+            "brier": 0.1446412438038731,
+            "log_loss": 0.44873472480419235,
+            "accuracy": 0.7941527446300716
+          },
+          "349.5": {
+            "n": 1676,
+            "brier": 0.18317796726829608,
+            "log_loss": 0.5418315899927426,
+            "accuracy": 0.7255369928400954
+          },
+          "399.5": {
+            "n": 1676,
+            "brier": 0.18824430813536178,
+            "log_loss": 0.5537268299569713,
+            "accuracy": 0.7136038186157518
+          },
+          "449.5": {
+            "n": 1676,
+            "brier": 0.1538578659137687,
+            "log_loss": 0.4705978726906042,
+            "accuracy": 0.7828162291169452
+          },
+          "499.5": {
+            "n": 1676,
+            "brier": 0.0957852352150518,
+            "log_loss": 0.31332056580383727,
+            "accuracy": 0.8711217183770883
+          },
+          "549.5": {
+            "n": 1676,
+            "brier": 0.055593467780252016,
+            "log_loss": 0.19687535607645051,
+            "accuracy": 0.9289976133651552
+          }
+        },
+        "original_compact_blend": {
+          "249.5": {
+            "n": 1676,
+            "brier": 0.0930892655137738,
+            "log_loss": 0.310567323858427,
+            "accuracy": 0.8747016706443914
+          },
+          "299.5": {
+            "n": 1676,
+            "brier": 0.1445936012844803,
+            "log_loss": 0.4480954019963425,
+            "accuracy": 0.7971360381861575
+          },
+          "349.5": {
+            "n": 1676,
+            "brier": 0.18227008061285263,
+            "log_loss": 0.5397840456793821,
+            "accuracy": 0.7291169451073986
+          },
+          "399.5": {
+            "n": 1676,
+            "brier": 0.18780426257580368,
+            "log_loss": 0.5526985202039072,
+            "accuracy": 0.7147971360381862
+          },
+          "449.5": {
+            "n": 1676,
+            "brier": 0.15338918346365932,
+            "log_loss": 0.4692872361039723,
+            "accuracy": 0.7798329355608592
+          },
+          "499.5": {
+            "n": 1676,
+            "brier": 0.09598279742769807,
+            "log_loss": 0.313966089315145,
+            "accuracy": 0.8752983293556086
+          },
+          "549.5": {
+            "n": 1676,
+            "brier": 0.05546271056189434,
+            "log_loss": 0.1964049683761962,
+            "accuracy": 0.9289976133651552
+          }
+        },
+        "direct_logistic": {
+          "249.5": {
+            "n": 1676,
+            "brier": 0.09273590158426283,
+            "log_loss": 0.3090314710328675,
+            "accuracy": 0.8758949880668258
+          },
+          "299.5": {
+            "n": 1676,
+            "brier": 0.1447117409778357,
+            "log_loss": 0.44932921536392717,
+            "accuracy": 0.7959427207637232
+          },
+          "349.5": {
+            "n": 1676,
+            "brier": 0.18489124323320566,
+            "log_loss": 0.5456675491360209,
+            "accuracy": 0.7183770883054893
+          },
+          "399.5": {
+            "n": 1676,
+            "brier": 0.19092324527425197,
+            "log_loss": 0.5603790133319846,
+            "accuracy": 0.7064439140811456
+          },
+          "449.5": {
+            "n": 1676,
+            "brier": 0.15544837173752674,
+            "log_loss": 0.47455846795555395,
+            "accuracy": 0.7774463007159904
+          },
+          "499.5": {
+            "n": 1676,
+            "brier": 0.09761611514697552,
+            "log_loss": 0.31814505103197965,
+            "accuracy": 0.8687350835322196
+          },
+          "549.5": {
+            "n": 1676,
+            "brier": 0.05651905491410613,
+            "log_loss": 0.19937134417944047,
+            "accuracy": 0.9284009546539379
+          }
+        }
+      }
+    },
+    "scoreboard_matched": {
+      "regression": {
+        "anchor": {
+          "n": 894,
+          "rmse": 105.41422189307869,
+          "mae": 83.71863895484782,
+          "bias": 0.6621843008758309,
+          "interval_80_coverage": 0.7919463087248322
+        },
+        "original_refit": {
+          "n": 894,
+          "rmse": 92.5260477025977,
+          "mae": 73.51997159759921,
+          "bias": 3.3942778483622997,
+          "interval_80_coverage": 0.7919463087248322
+        },
+        "compact_ridge": {
+          "n": 894,
+          "rmse": 92.88835233993561,
+          "mae": 73.62060362224828,
+          "bias": 1.5343810302517304,
+          "interval_80_coverage": 0.796420581655481
+        },
+        "compact_boost": {
+          "n": 894,
+          "rmse": 92.32728324564275,
+          "mae": 73.46680826666616,
+          "bias": -0.3893595432987301,
+          "interval_80_coverage": 0.79082774049217
+        },
+        "compact_blend": {
+          "n": 894,
+          "rmse": 92.0542589227596,
+          "mae": 72.95742575375938,
+          "bias": 0.5725107434764992,
+          "interval_80_coverage": 0.7919463087248322
+        },
+        "original_compact_blend": {
+          "n": 894,
+          "rmse": 92.12831233267393,
+          "mae": 73.09826647629578,
+          "bias": 1.9833942959193986,
+          "interval_80_coverage": 0.7885906040268457
+        }
+      },
+      "probability": {
+        "anchor": {
+          "n": 6258,
+          "brier": 0.14798515813660582,
+          "log_loss": 0.453998297230538,
+          "accuracy": 0.7833173537871524
+        },
+        "original_refit": {
+          "n": 6258,
+          "brier": 0.12978267655813863,
+          "log_loss": 0.4038207508877132,
+          "accuracy": 0.8155960370725471
+        },
+        "compact_ridge": {
+          "n": 6258,
+          "brier": 0.13060628935639476,
+          "log_loss": 0.40665352496780127,
+          "accuracy": 0.8125599232981783
+        },
+        "compact_boost": {
+          "n": 6258,
+          "brier": 0.1301048698036967,
+          "log_loss": 0.4048483094408962,
+          "accuracy": 0.8160754234579738
+        },
+        "compact_blend": {
+          "n": 6258,
+          "brier": 0.1295440292335214,
+          "log_loss": 0.40333360902726817,
+          "accuracy": 0.8154362416107382
+        },
+        "original_compact_blend": {
+          "n": 6258,
+          "brier": 0.129368547542423,
+          "log_loss": 0.402644055497915,
+          "accuracy": 0.8181527644614893
+        },
+        "direct_logistic": {
+          "n": 6258,
+          "brier": 0.13067860078505109,
+          "log_loss": 0.4058955663727261,
+          "accuracy": 0.8104825822946629
+        }
+      },
+      "probability_by_threshold": {
+        "anchor": {
+          "249.5": {
+            "n": 894,
+            "brier": 0.11260984344303922,
+            "log_loss": 0.3649609949421644,
+            "accuracy": 0.8478747203579419
+          },
+          "299.5": {
+            "n": 894,
+            "brier": 0.1679102500781633,
+            "log_loss": 0.5072997842421973,
+            "accuracy": 0.756152125279642
+          },
+          "349.5": {
+            "n": 894,
+            "brier": 0.20111775703031914,
+            "log_loss": 0.5879826355744768,
+            "accuracy": 0.668903803131991
+          },
+          "399.5": {
+            "n": 894,
+            "brier": 0.20680285287771902,
+            "log_loss": 0.6008486882283652,
+            "accuracy": 0.6823266219239373
+          },
+          "449.5": {
+            "n": 894,
+            "brier": 0.16995289288756976,
+            "log_loss": 0.513768321313259,
+            "accuracy": 0.7505592841163311
+          },
+          "499.5": {
+            "n": 894,
+            "brier": 0.11338069281438629,
+            "log_loss": 0.3689175377177609,
+            "accuracy": 0.8523489932885906
+          },
+          "549.5": {
+            "n": 894,
+            "brier": 0.06412181782504403,
+            "log_loss": 0.23421011859554172,
+            "accuracy": 0.9250559284116331
+          }
+        },
+        "original_refit": {
+          "249.5": {
+            "n": 894,
+            "brier": 0.09304092433575306,
+            "log_loss": 0.3102141700727019,
+            "accuracy": 0.8769574944071589
+          },
+          "299.5": {
+            "n": 894,
+            "brier": 0.1454657275920064,
+            "log_loss": 0.45115108354440997,
+            "accuracy": 0.796420581655481
+          },
+          "349.5": {
+            "n": 894,
+            "brier": 0.1777891528059259,
+            "log_loss": 0.5278514158190379,
+            "accuracy": 0.732662192393736
+          },
+          "399.5": {
+            "n": 894,
+            "brier": 0.18179473516314343,
+            "log_loss": 0.5393078415173709,
+            "accuracy": 0.7281879194630873
+          },
+          "449.5": {
+            "n": 894,
+            "brier": 0.1508136595102073,
+            "log_loss": 0.46281394070950577,
+            "accuracy": 0.7807606263982103
+          },
+          "499.5": {
+            "n": 894,
+            "brier": 0.1006835525312705,
+            "log_loss": 0.32606384650843473,
+            "accuracy": 0.8680089485458613
+          },
+          "549.5": {
+            "n": 894,
+            "brier": 0.05889098396866388,
+            "log_loss": 0.2093429580425308,
+            "accuracy": 0.9261744966442953
+          }
+        },
+        "compact_ridge": {
+          "249.5": {
+            "n": 894,
+            "brier": 0.091128010258336,
+            "log_loss": 0.31103404033976995,
+            "accuracy": 0.8780760626398211
+          },
+          "299.5": {
+            "n": 894,
+            "brier": 0.14516193610862754,
+            "log_loss": 0.45347640028833075,
+            "accuracy": 0.8076062639821029
+          },
+          "349.5": {
+            "n": 894,
+            "brier": 0.1809523884881213,
+            "log_loss": 0.5339185666030428,
+            "accuracy": 0.7225950782997763
+          },
+          "399.5": {
+            "n": 894,
+            "brier": 0.183078419728488,
+            "log_loss": 0.5414280072599252,
+            "accuracy": 0.7158836689038032
+          },
+          "449.5": {
+            "n": 894,
+            "brier": 0.1520250907063255,
+            "log_loss": 0.46511345705483836,
+            "accuracy": 0.7751677852348994
+          },
+          "499.5": {
+            "n": 894,
+            "brier": 0.10170204687500184,
+            "log_loss": 0.32842272162031455,
+            "accuracy": 0.8624161073825504
+          },
+          "549.5": {
+            "n": 894,
+            "brier": 0.06019613332986334,
+            "log_loss": 0.21318148160838746,
+            "accuracy": 0.9261744966442953
+          }
+        },
+        "compact_boost": {
+          "249.5": {
+            "n": 894,
+            "brier": 0.09221589587611276,
+            "log_loss": 0.3091238094352587,
+            "accuracy": 0.8803131991051454
+          },
+          "299.5": {
+            "n": 894,
+            "brier": 0.14588936999911134,
+            "log_loss": 0.452950731741179,
+            "accuracy": 0.7953020134228188
+          },
+          "349.5": {
+            "n": 894,
+            "brier": 0.1806150911535883,
+            "log_loss": 0.5340838662529354,
+            "accuracy": 0.7304250559284117
+          },
+          "399.5": {
+            "n": 894,
+            "brier": 0.18286668557497573,
+            "log_loss": 0.5409286583206004,
+            "accuracy": 0.7214765100671141
+          },
+          "449.5": {
+            "n": 894,
+            "brier": 0.1514324693313621,
+            "log_loss": 0.46546364769686943,
+            "accuracy": 0.7863534675615212
+          },
+          "499.5": {
+            "n": 894,
+            "brier": 0.09929074791025073,
+            "log_loss": 0.32280469178531906,
+            "accuracy": 0.87248322147651
+          },
+          "549.5": {
+            "n": 894,
+            "brier": 0.05842382878047609,
+            "log_loss": 0.20858276085411173,
+            "accuracy": 0.9261744966442953
+          }
+        },
+        "compact_blend": {
+          "249.5": {
+            "n": 894,
+            "brier": 0.09119577741423454,
+            "log_loss": 0.3076999063166316,
+            "accuracy": 0.8780760626398211
+          },
+          "299.5": {
+            "n": 894,
+            "brier": 0.14464017744407595,
+            "log_loss": 0.4503982890312718,
+            "accuracy": 0.7997762863534675
+          },
+          "349.5": {
+            "n": 894,
+            "brier": 0.17966883426835542,
+            "log_loss": 0.5312027733615194,
+            "accuracy": 0.7259507829977628
+          },
+          "399.5": {
+            "n": 894,
+            "brier": 0.1817904527295309,
+            "log_loss": 0.5384438341714414,
+            "accuracy": 0.7259507829977628
+          },
+          "449.5": {
+            "n": 894,
+            "brier": 0.1507396923719995,
+            "log_loss": 0.4628649521401453,
+            "accuracy": 0.7885906040268457
+          },
+          "499.5": {
+            "n": 894,
+            "brier": 0.09984264026956474,
+            "log_loss": 0.323308633030116,
+            "accuracy": 0.8646532438478747
+          },
+          "549.5": {
+            "n": 894,
+            "brier": 0.05893063013688866,
+            "log_loss": 0.2094168751397514,
+            "accuracy": 0.9250559284116331
+          }
+        },
+        "original_compact_blend": {
+          "249.5": {
+            "n": 894,
+            "brier": 0.09199600931039903,
+            "log_loss": 0.30813822903712484,
+            "accuracy": 0.8758389261744967
+          },
+          "299.5": {
+            "n": 894,
+            "brier": 0.1447073552910985,
+            "log_loss": 0.449703994834239,
+            "accuracy": 0.8031319910514542
+          },
+          "349.5": {
+            "n": 894,
+            "brier": 0.17816687379252263,
+            "log_loss": 0.5281604209335449,
+            "accuracy": 0.7371364653243848
+          },
+          "399.5": {
+            "n": 894,
+            "brier": 0.1814261230682761,
+            "log_loss": 0.5379556783370407,
+            "accuracy": 0.7281879194630873
+          },
+          "449.5": {
+            "n": 894,
+            "brier": 0.15036169386559095,
+            "log_loss": 0.461669417444633,
+            "accuracy": 0.785234899328859
+          },
+          "499.5": {
+            "n": 894,
+            "brier": 0.10004988392609951,
+            "log_loss": 0.32402113850141334,
+            "accuracy": 0.8713646532438478
+          },
+          "549.5": {
+            "n": 894,
+            "brier": 0.05887189354297426,
+            "log_loss": 0.2088595093974094,
+            "accuracy": 0.9261744966442953
+          }
+        },
+        "direct_logistic": {
+          "249.5": {
+            "n": 894,
+            "brier": 0.09050526948052988,
+            "log_loss": 0.3056157121428945,
+            "accuracy": 0.8747203579418344
+          },
+          "299.5": {
+            "n": 894,
+            "brier": 0.14443105356101146,
+            "log_loss": 0.45017530935054056,
+            "accuracy": 0.8053691275167785
+          },
+          "349.5": {
+            "n": 894,
+            "brier": 0.18216889140650117,
+            "log_loss": 0.5365535641685416,
+            "accuracy": 0.7125279642058165
+          },
+          "399.5": {
+            "n": 894,
+            "brier": 0.18397810557058186,
+            "log_loss": 0.5431945720915204,
+            "accuracy": 0.7136465324384788
+          },
+          "449.5": {
+            "n": 894,
+            "brier": 0.15216351115749222,
+            "log_loss": 0.46562213440113137,
+            "accuracy": 0.7796420581655481
+          },
+          "499.5": {
+            "n": 894,
+            "brier": 0.10150223240726801,
+            "log_loss": 0.32722719947137946,
+            "accuracy": 0.8624161073825504
+          },
+          "549.5": {
+            "n": 894,
+            "brier": 0.06000114191197302,
+            "log_loss": 0.2128804729830751,
+            "accuracy": 0.9250559284116331
+          }
+        }
+      }
+    },
+    "paired_mse_vs_original": {
+      "compact_ridge": {
+        "week_clusters": 14,
+        "delta": 125.86132582768974,
+        "ci95": [
+          21.587053629956127,
+          230.73978673963026
+        ],
+        "metric": "MSE difference"
+      },
+      "compact_boost": {
+        "week_clusters": 14,
+        "delta": -4.716327502059379,
+        "ci95": [
+          -102.9204527583498,
+          89.64898888723285
+        ],
+        "metric": "MSE difference"
+      },
+      "compact_blend": {
+        "week_clusters": 14,
+        "delta": -37.48585556755279,
+        "ci95": [
+          -116.41996585820222,
+          49.94834524859757
+        ],
+        "metric": "MSE difference"
+      },
+      "original_compact_blend": {
+        "week_clusters": 14,
+        "delta": -48.154100585516396,
+        "ci95": [
+          -89.4999532779088,
+          -2.339136866380504
+        ],
+        "metric": "MSE difference"
+      }
+    },
+    "paired_brier_vs_original": {
+      "compact_ridge": {
+        "week_clusters": 14,
+        "delta": 0.0010579974924388286,
+        "ci95": [
+          0.0003346939558633967,
+          0.0018267710028441054
+        ],
+        "metric": "Brier difference"
+      },
+      "compact_boost": {
+        "week_clusters": 14,
+        "delta": 0.00025963268043552843,
+        "ci95": [
+          -0.00045321658067659924,
+          0.0009217965637072764
+        ],
+        "metric": "Brier difference"
+      },
+      "compact_blend": {
+        "week_clusters": 14,
+        "delta": -0.0000966739669033198,
+        "ci95": [
+          -0.0006074519977690179,
+          0.0004859045144607695
+        ],
+        "metric": "Brier difference"
+      },
+      "original_compact_blend": {
+        "week_clusters": 14,
+        "delta": -0.000322603794780561,
+        "ci95": [
+          -0.0005883038749442014,
+          -0.000031195947421000555
+        ],
+        "metric": "Brier difference"
+      },
+      "direct_logistic": {
+        "week_clusters": 14,
+        "delta": 0.0011422206949356056,
+        "ci95": [
+          0.0002725709928848016,
+          0.002016558443469381
+        ],
+        "metric": "Brier difference"
+      }
+    }
+  },
+  "decision": "Retrospective research only. No production promotion; reused 2026 holdout, synthetic thresholds and no sportsbook prices."
+}
