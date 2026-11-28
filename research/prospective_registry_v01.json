@@ -1,0 +1,76 @@
+{
+  "version": "2026-11-28-shadow-v1",
+  "status": "research_only",
+  "source_ref": "4328931c1480da2ede1281a0a6417c4b988a207c",
+  "historical_cutoff": "2026-11-28T05:00:00Z",
+  "production_policy": "Unchanged. No promotion. No 2026 replay counts as prospective.",
+  "candidates": [
+    {
+      "id": "totals_direct_logistic_v01",
+      "market": "total_points",
+      "run": 46167607282,
+      "artifact": 15271324856,
+      "artifact_sha256": "08842f797ec842fd4e788702f897bd6e428da5d468b21a0d22ae8cd0c6410a6a",
+      "reference_run": 46171049677,
+      "thresholds": [
+        35.5,
+        42.5,
+        49.5,
+        52.5,
+        55.5,
+        59.5,
+        65.5,
+        72.5
+      ],
+      "fit": "2014-24 train; 2025 calibrate",
+      "decision": "candidate for future shadow only"
+    },
+    {
+      "id": "totals_hybrid_v01",
+      "market": "total_points",
+      "run": 46171049677,
+      "artifact": 15272973909,
+      "artifact_sha256": "01d01a4d5c75d852c7ff6df668c749248df74b7ce849888840919db7310939cd",
+      "dependencies": [
+        15271324856
+      ],
+      "thresholds": [
+        35.5,
+        42.5,
+        49.5,
+        52.5,
+        55.5,
+        59.5,
+        65.5,
+        72.5
+      ],
+      "fit": "Equal weight original refit and calibrated logistic",
+      "decision": "candidate for future shadow only"
+    },
+    {
+      "id": "yardage_hybrid_v01",
+      "market": "team_total_offense_yards",
+      "run": 46171013332,
+      "artifact": 15273263258,
+      "artifact_sha256": "42f6e6d7fb34a902045a746076421db04d87c7d20475bc847910353f7ad0dc9f",
+      "thresholds": [
+        249.5,
+        299.5,
+        349.5,
+        399.5,
+        449.5,
+        499.5,
+        549.5
+      ],
+      "fit": "Equal weight original refit and compact ensemble; empirical 2025 residuals",
+      "decision": "candidate for future shadow only"
+    }
+  ],
+  "limitations": [
+    "Artifacts expire 2027-02-26 unless backed up; checkpoint JSON does not preserve binary model bytes.",
+    "391 source-only games unresolved; scoreboard matches verify scores, not yardage.",
+    "Repeated 2026 retrospective research; not independent validation.",
+    "No inference pipeline or future slate frozen yet.",
+    "Only exact evaluated half-point thresholds allowed in initial prospective protocol."
+  ]
+}
