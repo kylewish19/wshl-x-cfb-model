@@ -12,6 +12,6 @@ Recovered original v0.2.0 project; production models remain frozen. This reposit
 
 ## Restore and run
 
-Upload the exact recovered `cfb-source-2026-11-28.zip` at the repository root. SHA-256: `3d7ed8d6a795bc6cf056796af2e4e75b3c59b4faffac6c344c5e15864ec53` (verify against workflow's authoritative checksum). The workflow will verify the ZIP, install dependencies, run tests, pin the upstream data commit, retrieve the 2014–2026 source data, and train isolated shadow models. Review coverage and test output before promotion. No betting records or predictions are changed by the workflow.
+Upload the exact recovered `cfb-source-2026-11-28.zip` at the repository root. SHA-256: `3d7eb8d6a795bc6cf056739935af2e4e75b3c59b4faffac6c344c5e15864ec53` (verify against workflow's authoritative checksum). The workflow will verify the ZIP, install dependencies, run tests, pin the upstream data commit, retrieve the 2014–2026 source data, and train isolated shadow models. Review coverage and test output before promotion. No betting records or predictions are changed by the workflow.
 
 The cutoff is exclusive; default is 2026-11-28T05:00:00Z (midnight Eastern). The 500-game floor is a provisional sanity check, not independently verified coverage. Reconcile all recovered finals before using any new model.
