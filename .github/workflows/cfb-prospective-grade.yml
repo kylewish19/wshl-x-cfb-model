@@ -1,0 +1,45 @@
+name: CFB prospective shadow grading
+on:
+  push:
+    paths:
+      - research/prospective_grade_v01.py
+      - research/test_prospective_grade_v01.py
+      - .github/workflows/cfb-prospective-grade.yml
+  workflow_dispatch:
+    inputs:
+      stage_a_run:
+        description: "Completed Stage A workflow run ID"
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run grading unit tests
+        run: python -m unittest discover -s research -p test_prospective_grade_v01.py -v
+      - name: Download frozen Stage A card
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/download-artifact@v4
+        with:
+          name: cfb-prospective-stage-a
+          run-id: ${{ inputs.stage_a_run }}
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Grade completed games only
+        if: github.event_name == 'workflow_dispatch'
+        run: python research/prospective_grade_v01.py --stage-a frozen/stage-a/stage_a.json --manifest frozen/stage-a/manifest.json --output grading
+      - name: Export grading report
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfb-prospective-grading
+          path: grading/
+          if-no-files-found: warn
