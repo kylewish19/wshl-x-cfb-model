@@ -84,6 +84,33 @@ def ewm_shift(df, keys, cols, hl, suf):
     return r.add_suffix(suf).reindex(df.index)
 
 
+def vacated(d, tg):
+    """Recent usage share of teammates who are missing from this game.
+
+    A regular = played in one of the team's previous two games with a real role. Missing = no row
+    in this game. Receivers must also miss the next game, so a zero-catch night is not mistaken
+    for an absence (a team's final game has no next game, so there one missing game is enough).
+    """
+    n = tg[["game_id", "team_id", "season", "date"]].sort_values(["date", "game_id"]).copy()
+    n["idx"] = n.groupby(["team_id", "season"]).cumcount()
+    x = d[["game_id", "team_id", "season", "athlete_id", "pg", "date", "sh_pass", "sh_rush", "sh_rec", "sh_pass_p2", "sh_rush_p2", "sh_rec_p2"]].merge(
+        n[["game_id", "team_id", "idx"]], on=["game_id", "team_id"])
+    for s in ("sh_pass", "sh_rush", "sh_rec"):  # usage as known after the game: half this game, half before
+        x[s + "_now"] = 0.5 * x[s].fillna(0) + 0.5 * x[s + "_p2"].fillna(x[s]).fillna(0)
+    have = x[["team_id", "season", "athlete_id", "idx"]].drop_duplicates()
+    last = n.groupby(["team_id", "season"]).idx.max().rename("last").reset_index()
+    c = pd.concat([x.assign(idx=x.idx + k, k=k) for k in (1, 2)]).sort_values("k").drop_duplicates(["team_id", "season", "athlete_id", "idx"])
+    c = c.merge(have.assign(here=1), on=["team_id", "season", "athlete_id", "idx"], how="left")
+    c = c.merge(have.assign(idx=have.idx - 1, nxt=1), on=["team_id", "season", "athlete_id", "idx"], how="left").merge(last, on=["team_id", "season"])
+    c = c[c.here.isna() & (c.idx <= c["last"])]
+    gone = c.nxt.isna()
+    c["vac_pass"] = c.sh_pass_now.where((c.pg == "QB") & (c.sh_pass_now >= .4), 0)
+    c["vac_rush"] = c.sh_rush_now.where(c.pg.isin(["QB", "RB"]) & (c.sh_rush_now >= .12), 0)
+    c["vac_rec"] = c.sh_rec_now.where(gone & (c.sh_rec_now >= .12), 0)
+    v = c.groupby(["team_id", "season", "idx"])[["vac_pass", "vac_rush", "vac_rec"]].sum().reset_index()
+    return v.merge(n[["game_id", "team_id", "season", "idx"]], on=["team_id", "season", "idx"])[["game_id", "team_id", "vac_pass", "vac_rush", "vac_rec"]]
+
+
 def assemble(root, upcoming=None, seasons=SEASONS):
     """upcoming: DataFrame of future team rows (same columns as load_games) plus
     a dict-free roster table chosen in predict.py; targets there are NaN."""
@@ -152,6 +179,9 @@ def assemble(root, upcoming=None, seasons=SEASONS):
     d = pd.concat([d, pd.concat({f"{s}_szn": gs[s].transform(lambda x: x.shift(1).expanding().mean()) for s in STATS}, axis=1)], axis=1)
     d["new_team"] = (d.team_id != g.team_id.shift(1)).astype(int)
     d["missed"] = (d.team_games - d.season_g).clip(0)
+    d = d.merge(vacated(d, tg), on=["game_id", "team_id"], how="left")
+    vc = ["vac_pass", "vac_rush", "vac_rec"]
+    d[vc] = d[vc].fillna(0.0)
     d["yds_per_att"] = d.pass_yds_p6 / d.pass_att_p6.replace(0, np.nan)
     d["yds_per_rush"] = d.rush_yds_p6 / d.rush_att_p6.replace(0, np.nan)
     d["yds_per_rec"] = d.rec_yds_p6 / d.rec_p6.replace(0, np.nan)

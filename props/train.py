@@ -45,6 +45,9 @@ def run(stat, d, F):
         r["ladder"] = {f"{i*10}-{i*10+10}%": {"n": int((b == i).sum()), "said": round(float(P[b == i].mean()), 3), "hit": round(float(O[b == i].mean()), 3)} for i in range(10) if (b == i).sum() > 50}
         hi = mu[te] >= np.quantile(mu[te], .97); med = np.array([D.median(m) for m in mu[te][hi]])
         r["top3pct"] = {"n": int(hi.sum()), "mean_proj": float(mu[te][hi].mean()), "mean_actual": float(yt[hi].mean()), "over_median": float((yt[hi] > med).mean()), "under_median": float((yt[hi] < med).mean())}
+        for v in ("vac_pass", "vac_rush", "vac_rec"):
+            w = e[v].to_numpy()[te] >= (.4 if v == "vac_pass" else .2)
+            r[v] = {"n": int(w.sum()), "bias": float((mu[te] - yt)[w].mean()), "mae": float(np.abs(mu[te] - yt)[w].mean()), "avg": float(yt[w].mean())}
         po = e.season_type[te].to_numpy() == 3
         r["bowl"] = {"n": int(po.sum()), "side_hit": float(side[po].mean()) if po.any() else None, "bias": float((mu[te] - yt)[po].mean()) if po.any() else None,
                      "over_rate": float(over[po].mean()) if po.any() else None}
@@ -59,7 +62,7 @@ if __name__ == "__main__":
     d = pd.read_parquet(a.data); F = features(d)
     res = Parallel(n_jobs=2)(delayed(run)(s, d, F) for s in PROPS)
     rep = {s: o for s, o, _ in res}
-    joblib.dump({"features": F, "props": {s: b for s, _, b in res}, "trained_through": str(d.date.max())}, a.out, compress=3)
+    joblib.dump({"version": "cfb-props-v2", "features": F, "props": {s: b for s, _, b in res}, "trained_through": str(d.date.max())}, a.out, compress=3)
     json.dump(rep, open(a.report, "w"), indent=1)
     for s, r in rep.items():
         for yr in ("2025", "2026"):

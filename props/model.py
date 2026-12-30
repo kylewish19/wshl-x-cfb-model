@@ -31,7 +31,7 @@ def features(d):
     return [c for c in d.columns if c not in bad and (
         c.endswith(("_p2", "_p6", "_last", "_l3", "_szn", "_t")) or c.startswith(("opp_a_", "opp_dvp_", "yds_per_"))
         or c in ("rest", "career_g", "season_g", "new_team", "missed", "is_home_i", "neutral_i", "post_i", "fpi_margin",
-                 "is_QB", "is_RB", "is_WR", "is_TE"))]
+                 "is_QB", "is_RB", "is_WR", "is_TE", "vac_pass", "vac_rush", "vac_rec"))]
 
 
 def fit(X, y, seed=1908):

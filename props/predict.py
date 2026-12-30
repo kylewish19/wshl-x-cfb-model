@@ -13,7 +13,6 @@ from model import eligible
 LADDER = {"pass_yds": [149.5, 174.5, 199.5, 224.5, 249.5, 274.5, 299.5], "pass_cmp": [14.5, 16.5, 18.5, 20.5, 22.5, 24.5], "pass_att": [22.5, 25.5, 28.5, 31.5, 34.5, 37.5],
           "pass_td": [0.5, 1.5, 2.5], "pass_int": [0.5, 1.5], "rush_yds": [24.5, 39.5, 49.5, 59.5, 74.5, 99.5], "rush_att": [7.5, 9.5, 11.5, 13.5, 15.5, 17.5],
           "rec": [1.5, 2.5, 3.5, 4.5, 5.5, 6.5], "rec_yds": [14.5, 24.5, 39.5, 49.5, 59.5, 74.5, 99.5], "rush_rec_yds": [39.5, 59.5, 74.5, 99.5], "tds": [0.5, 1.5]}
-DVP = {"pass": "opp_a_{}", "rush": "opp_a_rush_yds"}
 
 
 def key(n):
@@ -55,16 +54,13 @@ def upcoming(root, sched, ids, avail):
 def main():
     a = argparse.ArgumentParser()
     for x in ("root", "schedule", "bundle", "avail", "out"): a.add_argument("--" + x, required=True)
-    a.add_argument("--games", required=True); a = a.parse_args()
+    a.add_argument("--games", required=True); a.add_argument("--status", default="test picks - not official"); a = a.parse_args()
     root = Path(a.root); av = json.load(open(a.avail)); ids = [int(x) for x in a.games.split(",")]
     fg, fp, notes = upcoming(root, a.schedule, ids, av["teams"])
     now = datetime.now(timezone.utc)
     assert (fg.date > now).all(), "a requested game has already kicked off"
     d = assemble(root, (fg, fp)); B = joblib.load(a.bundle)
     hist = d[~d.future & (d.season == 2026)]
-    ranks = {}
-    for t in fg.opponent_id.unique():
-        pass
     # opponent rank: production allowed per game this season among FBS-size samples (1 = gives up the most)
     allow = hist[hist.pg.isin(["QB", "RB", "WR", "TE"])].groupby(["opponent_id", "game_id", "pg"])[["pass_yds", "rush_yds", "rec", "rec_yds", "tds"]].sum().reset_index()
     fbs = set(pd.read_parquet(a.schedule).query("home_division=='fbs'").home_id.astype(int))
@@ -90,8 +86,8 @@ def main():
             rows.append(dict(game_id=int(r.game_id), kickoff=str(r.date), team=r.team, opponent=r.opponent, player=r.athlete_name, athlete_id=int(r.athlete_id), pos=r.pg,
                              stat=stat, prop=b["label"], projection=round(float(m), 2), median=round(med, 1), ref_line=line, p_over=round(b["dist"].over(m, line), 4),
                              ladder={str(x): round(b["dist"].over(m, x), 4) for x in LADDER[stat]}, last10=[round(x) for x in v], season_avg=round(float(getattr(r, stat + "_szn")), 1),
-                             games=int(r.season_g), missed=int(r.missed), opp_rank=rank))
-    card = {"status": "test picks - not official", "model": "cfb-props-v1", "trained_through": B["trained_through"], "frozen_at": now.isoformat(),
+                             question=key(r.athlete_name) in {key(x) for x in av["teams"].get(r.team, {}).get("question", [])}, games=int(r.season_g), missed=int(r.missed), opp_rank=rank))
+    card = {"status": a.status, "model": B.get("version", "cfb-props-v1"), "trained_through": B["trained_through"], "frozen_at": now.isoformat(),
             "availability": av, "notes": notes, "picks": sorted(rows, key=lambda x: (x["kickoff"], x["team"], x["stat"], -x["projection"]))}
     card["sha256"] = hashlib.sha256(json.dumps(card["picks"], sort_keys=True).encode()).hexdigest()
     p = Path(a.out); assert not p.exists(), "a frozen card is never overwritten"
