@@ -1,0 +1,54 @@
+{
+ "2014": {
+  "raw_games": 853,
+  "kept_games": 850
+ },
+ "2015": {
+  "raw_games": 866,
+  "kept_games": 863
+ },
+ "2016": {
+  "raw_games": 857,
+  "kept_games": 855
+ },
+ "2017": {
+  "raw_games": 872,
+  "kept_games": 869
+ },
+ "2018": {
+  "raw_games": 884,
+  "kept_games": 881
+ },
+ "2019": {
+  "raw_games": 890,
+  "kept_games": 887
+ },
+ "2020": {
+  "raw_games": 565,
+  "kept_games": 563
+ },
+ "2021": {
+  "raw_games": 842,
+  "kept_games": 839
+ },
+ "2022": {
+  "raw_games": 861,
+  "kept_games": 857
+ },
+ "2023": {
+  "raw_games": 903,
+  "kept_games": 903
+ },
+ "2024": {
+  "raw_games": 946,
+  "kept_games": 946
+ },
+ "2025": {
+  "raw_games": 956,
+  "kept_games": 956
+ },
+ "2026": {
+  "raw_games": 953,
+  "kept_games": 948
+ }
+}

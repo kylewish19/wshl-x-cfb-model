@@ -1,5 +1,7 @@
 # WSHL_X College Football
 
+**Start with [HANDOFF.md](HANDOFF.md) for the current state.** The notes below are from November 28.
+
 Recovered original v0.2.0 project; production models remain frozen. This repository is public. Original historical archives, fitted artifacts, and wager ledgers are intentionally kept in the separate local recovery backup.
 
 ## November 28, 2026 checkpoint
