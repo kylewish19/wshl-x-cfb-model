@@ -1,0 +1,44 @@
+name: CFB archive (keep models alive, save pilot grades)
+on:
+  push:
+    paths: [.github/workflows/cfb-archive.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the November research artifacts and check hashes
+        run: |
+          mkdir -p keep
+          for id in 15272042375 15271324856 15272973909 15273263258 15272218346 15272452576 15271894158 15271769060 15272012671 15274886348 15273659095 15274490360 15276166235; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "keep/$id.zip"
+          done
+          (cd keep && sha256sum *.zip) | tee keep/SHA256SUMS
+          echo "a97fede7116635b644d1c5d4022e6450031fe16613c58cf0c1c58436bef6b332  keep/15272042375.zip" | sha256sum -c -
+          echo "08842f797ec842fd4e788702f897bd6e428da5d468b21a0d22ae8cd0c6410a6a  keep/15271324856.zip" | sha256sum -c -
+          echo "01d01a4d5c75d852c7ff6df668c749248df74b7ce849888840919db7310939cd  keep/15272973909.zip" | sha256sum -c -
+          echo "42f6e6d7fb34a902045a746076421db04d87c7d20475bc847910353f7ad0dc9f  keep/15273263258.zip" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfb-november-archive
+          path: keep/
+          retention-days: 90
+      - name: Save pilot grading report in the repo
+        run: |
+          mkdir -p data/grades
+          rm -rf g && mkdir g && gh run download 52859571893 -n cfb-prospective-grading -D g
+          python - <<'P'
+          import json,glob
+          r=json.load(open(glob.glob('g/**/grading_report.json',recursive=True)[0])); r['raw_run']=52859571893
+          json.dump(r,open('data/grades/2026-11-28-pilot.json','w'),indent=1)
+          P
+          cp keep/SHA256SUMS data/grades/november-archive-SHA256SUMS
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add data/grades && git commit -m "Save November pilot grades and archive checksums" && git pull --rebase -q && git push
