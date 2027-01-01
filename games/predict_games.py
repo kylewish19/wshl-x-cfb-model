@@ -38,7 +38,7 @@ def main():
             i = int(np.flatnonzero((t.event_id.to_numpy() == g["event_id"]) & (t.entity_id.astype(str).to_numpy() == str(g[side + "_id"])))[0])
             r[side + "_yards"] = round(float(p[i])); r[side + "_yards_over"] = {str(x): round(float((d[i] > x).mean()), 4) for x in np.arange(249.5, 551, 25)}
         out.append(r)
-    card = {"status": a.status, "model": "cfb v0.2.0 architecture, retrained", "trained_through": "2026-12-30T02:00Z", "frozen_at": datetime.now(timezone.utc).isoformat(), "skipped": skipped, "games": out}
+    card = {"status": a.status, "model": "cfb v0.2.0 architecture, retrained", "trained_through": str(team.event_date.max()), "frozen_at": datetime.now(timezone.utc).isoformat(), "skipped": skipped, "games": out}
     card["sha256"] = hashlib.sha256(json.dumps(out, sort_keys=True).encode()).hexdigest()
     p = Path(a.out); assert not p.exists(); p.write_text(json.dumps(card, indent=1)); print(skipped)
     for r in out: print(f"{r['away']} vs {r['home']}: home margin {r['home_margin']:+} home win {r['home_win']:.0%} total {r['total']} yards {r['away_yards']}/{r['home_yards']}")

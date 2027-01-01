@@ -12,10 +12,13 @@ SHORT = {"Miami Hurricanes": "Miami", "Utah Utes": "Utah", "Florida Gators": "Fl
 U = {"pass_yds": "passing yards", "pass_cmp": "completions", "pass_att": "pass attempts", "pass_td": "passing TDs", "pass_int": "interceptions", "rush_yds": "rushing yards", "rush_att": "rush attempts",
      "rec": "receptions", "rec_yds": "receiving yards", "rush_rec_yds": "rush + rec yards", "tds": "TDs"}
 HEAD, YEL, GRN, RED = (PatternFill("solid", fgColor=c) for c in ("1F2A44", "FFF2B3", "CFEBD3", "F6D0CC"))
-props = json.load(open(R + "picks/2026-12-30-props.json"))["picks"]; [p.update(st="Locked 6:29 PM") for p in props]
-e = json.load(open(R + "picks/early/2026-12-31_to_2027-01-02-props.json"))["picks"]; [p.update(st="Early look") for p in e]; props += e
-gm = json.load(open(R + "picks/2026-12-30-games.json"))["games"]; [g.update(st="Locked 6:54 PM") for g in gm]
-e = json.load(open(R + "picks/early/2026-12-31_to_2027-01-02-games.json"))["games"]; [g.update(st="Early look") for g in e]; gm = sorted(gm + e, key=lambda g: g["kickoff"])
+# usage: build_chart.py OUT REPORT "props.json|games.json|status" [more sets]   (paths under data/)
+props, gm = [], []
+for a in sys.argv[3:]:
+    pf, gf, st = a.split("|")
+    for src, dst, k in ((pf, props, "picks"), (gf, gm, "games")):
+        x = json.load(open(R + src))[k]; [r.update(st=st) for r in x]; dst += x
+gm.sort(key=lambda g: g["kickoff"])
 G = {g["game_id"]: g for g in gm}
 def when(k): return pd.Timestamp(k).tz_convert("America/New_York").strftime("%a %b %-d, %-I:%M %p")
 def gname(i): return f"{SHORT[G[i]['away']]} vs {SHORT[G[i]['home']]}"
@@ -38,11 +41,12 @@ def sheet(name, cols, rows, widths, fmts={}, rank=None, yellow=()):
             if isinstance(v, int): ws.cell(r, rank).fill = GRN if v <= 35 else RED if v >= 100 else PatternFill()
     ws.freeze_panes = "B2"; ws.auto_filter.ref = ws.dimensions
     return ws
-# 1. No sweat
+# 1. No sweat: nobody questionable, and nobody whose own starting QB is questionable (lesson of Dec 31, SMU)
+QB_DOUBT = {p["team"] for p in props if p.get("question") and p["pos"] == "QB"}
 legs = []
 for p in props:
     v = p["last10"]
-    if len(v) < 8 or p["stat"] == "pass_int": continue
+    if len(v) < 8 or p["stat"] == "pass_int" or p.get("question") or p["team"] in QB_DOUBT: continue
     b = [(float(l), q, sum(x > float(l) for x in v)) for l, q in p["ladder"].items() if q >= .8 and sum(x > float(l) for x in v) / len(v) >= .8]
     if b: legs.append((p, *b[-1]))
 legs.sort(key=lambda t: (t[0]["kickoff"][:13], -t[1 + 1]))
@@ -65,7 +69,7 @@ for i, r in enumerate(rows, 2): r[4] = ok(f"D{i}", f"C{i}")
 sheet("Alternate numbers", ["Player", "Number", "Our chance", "FanDuel price (type it in)", "Good price?", "Fair price", "Hit in last 10", "Matchup rank", "Game", "Status"], rows, [24, 24, 10, 14, 16, 10, 11, 10, 26, 17], {3: "0%", 4: "+0;-0", 6: "+0;-0"}, rank=8, yellow=(4,))
 # 4. Games
 rows = []
-note = {401874431: "Both starting QBs out; model does not know", 401874396: "SMU QB Jennings questionable", 401874433: "Both teams' main QBs out; model does not know", 401923399: "Ohio QB unsettled"}
+note = {401874320: 'Notre Dame WR Brayden Robinson questionable'}
 for g in gm:
     h, a = SHORT[g["home"]], SHORT[g["away"]]; fav, p = (h, g["home_win"]) if g["home_win"] >= .5 else (a, 1 - g["home_win"])
     rows.append([f"{a} vs {h}", fav, p, fair(p), f"{fav} by {abs(g['home_margin']):.1f}", g["total"], f"{a} {g['away_yards']}, {h} {g['home_yards']}", note.get(g["game_id"], ""), when(g["kickoff"]), g["st"]])
@@ -77,8 +81,18 @@ for p in props:
 rows = [[d, f"{pos} {pr.lower()}", r, "Soft" if r <= 35 else "Tough" if r >= 100 else "Average", when(k)] for (k, d, pos, pr), r in sorted(m.items(), key=lambda t: t[1])]
 sheet("Matchups", ["Defense", "What they allow", "Rank (1 = gives up the most)", "Matchup", "Kickoff (ET)"], rows, [22, 26, 16, 12, 21], rank=3)
 # 6. Tests
-rep = json.load(open("/home/claude/work/data/props_report2.json"))
+rep = json.load(open(sys.argv[2]))
 rows = [[x["label"], x["2026"]["n"], round(x["2026"]["mae_model"], 2), round(x["2026"]["mae_season_avg"], 2), x["2026"]["side_hit"], x["2025"]["side_hit"]] for x in rep.values()]
 sheet("How it tested", ["Prop", "2026 tests", "Model's average miss", "Season average's miss", "Right side of his season average, 2026", "Same test, 2025"], rows, [22, 12, 14, 14, 20, 14], {3: "0.00", 4: "0.00", 5: "0%", 6: "0%"})
+# 7. Results so far
+U2 = dict(U, tds="TDs"); rows = []
+for d, card, gr, lab in (("Wed Dec 30", "picks/2026-12-30-props.json", "grades/2026-12-30-props.json", "Locked"), ("Thu Dec 31", "picks/early/2026-12-31_to_2027-01-02-props.json", "grades/2026-12-31-props-early-look.json", "Early look, not locked")):
+    for p, g in zip(json.load(open(R + card))["picks"], json.load(open(R + gr))["rows"]):
+        v = p["last10"]
+        if g["result"] != "GRADED" or len(v) < 8 or p["stat"] == "pass_int": continue
+        b = [(float(l), q) for l, q in p["ladder"].items() if q >= .8 and sum(x > float(l) for x in v) / len(v) >= .8]
+        if b: rows.append([f"{p['player']} {num(p['stat'], b[-1][0])}", "Hit" if g["actual"] > b[-1][0] else "Miss", g["actual"], b[-1][1], SHORT[p["team"]], d, lab])
+ws = sheet("Results so far", ["No sweat leg", "Result", "What he did", "Our chance", "Team", "Date", "Status"], rows, [36, 10, 12, 10, 14, 14, 24], {4: "0%"})
+for r in range(2, ws.max_row + 1): ws.cell(r, 2).fill = GRN if ws.cell(r, 2).value == "Hit" else RED
+print("results", sum(r[1] == "Hit" for r in rows), len(rows))
 wb.save(sys.argv[1]); print({s: wb[s].max_row - 1 for s in wb.sheetnames})
-for p, l, q, h in legs[:40]: print(p["st"][:5], p["player"], num(p["stat"], l), q, h, p["opp_rank"])
