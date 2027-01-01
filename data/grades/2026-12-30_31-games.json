@@ -1,0 +1,92 @@
+[
+ {
+  "game_id": 401874299,
+  "set": "locked",
+  "game": "Miami Hurricanes 18 @ Utah Utes 35",
+  "model_margin": 0.3,
+  "actual_margin": 17.0,
+  "winner_right": true,
+  "model_total": 61.1,
+  "actual_total": 53.0,
+  "yards": [
+   417,
+   421
+  ],
+  "actual_yards": [
+   361.0,
+   405.0
+  ]
+ },
+ {
+  "game_id": 401874429,
+  "set": "early look",
+  "game": "Florida Gators 18 @ Nebraska Cornhuskers 22",
+  "model_margin": -0.2,
+  "actual_margin": 4.0,
+  "winner_right": false,
+  "model_total": 45.1,
+  "actual_total": 40.0,
+  "yards": [
+   335,
+   352
+  ],
+  "actual_yards": [
+   370.0,
+   370.0
+  ]
+ },
+ {
+  "game_id": 401874396,
+  "set": "early look",
+  "game": "SMU Mustangs 0 @ UCLA Bruins 30",
+  "model_margin": 2.3,
+  "actual_margin": 30.0,
+  "winner_right": true,
+  "model_total": 51.2,
+  "actual_total": 30.0,
+  "yards": [
+   350,
+   378
+  ],
+  "actual_yards": [
+   186.0,
+   375.0
+  ]
+ },
+ {
+  "game_id": 401874430,
+  "set": "early look",
+  "game": "USC Trojans 24 @ Ole Miss Rebels 35",
+  "model_margin": 1.0,
+  "actual_margin": 11.0,
+  "winner_right": true,
+  "model_total": 55.7,
+  "actual_total": 59.0,
+  "yards": [
+   391,
+   410
+  ],
+  "actual_yards": [
+   535.0,
+   516.0
+  ]
+ },
+ {
+  "game_id": 401874431,
+  "set": "early look",
+  "game": "Baylor Bears 28 @ Missouri Tigers 31",
+  "model_margin": 1.3,
+  "actual_margin": 3.0,
+  "winner_right": true,
+  "model_total": 51.2,
+  "actual_total": 59.0,
+  "yards": [
+   380,
+   393
+  ],
+  "actual_yards": [
+   420.0,
+   398.0
+  ]
+ }
+]

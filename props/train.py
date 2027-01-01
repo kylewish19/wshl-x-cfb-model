@@ -62,7 +62,7 @@ if __name__ == "__main__":
     d = pd.read_parquet(a.data); F = features(d)
     res = Parallel(n_jobs=2)(delayed(run)(s, d, F) for s in PROPS)
     rep = {s: o for s, o, _ in res}
-    joblib.dump({"version": "cfb-props-v2", "features": F, "props": {s: b for s, _, b in res}, "trained_through": str(d.date.max())}, a.out, compress=3)
+    joblib.dump({"version": "cfb-props-v2 (refit " + str(d.date.max())[:10] + ")", "features": F, "props": {s: b for s, _, b in res}, "trained_through": str(d.date.max())}, a.out, compress=3)
     json.dump(rep, open(a.report, "w"), indent=1)
     for s, r in rep.items():
         for yr in ("2025", "2026"):

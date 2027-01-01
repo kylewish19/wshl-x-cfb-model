@@ -1,0 +1,9 @@
+{"checked_at": "2027-01-01T09:50:00-05:00",
+ "sources": ["https://www.sportsbettingdime.com/news/college-football/iowa-vs-notre-dame-injury-report-cotton-bowl-updates-on-kamari-moulton-brayden-robinson-more/", "https://sportsbrackets.net/2027/01/01/daily-sports-risk-report-january-1-2027/", "https://www.rotowire.com/cfootball/article/cfp-quarterfinals-fanduel-dfs-picks-new-years-day-155142", "https://www.on3.com/teams/texas-longhorns/news/texas-injury-report-24-hours-before-cfb-playoff-vs-wake-forest-in-rose-bowl/", "https://www.theozarkedge.com/cfb/opt-outs/"],
+ "teams": {
+  "Iowa Hawkeyes": {"out": ["Kamari Moulton", "KJ Parker"]},
+  "Notre Dame Fighting Irish": {"out": ["Quincy Porter", "Ty Washington", "Blake Hebert"], "in": ["Jaden Greathouse"], "question": ["Brayden Robinson"]},
+  "BYU Cougars": {"out": ["Sione Moa", "Reggie Frischknecht", "Roger Saleapaga II"], "question": ["Tei Nacua"]},
+  "Georgia Bulldogs": {"out": ["Dante Dowdell", "Landon Roldan"], "in": ["Nate Frazier"]},
+  "Texas Longhorns": {"out": ["Hollywood Smothers", "Nick Townsend", "Jett Walker"]},
+  "Wake Forest Demon Deacons": {"out": ["Landon Morris", "Ty Clark III"]}}}
