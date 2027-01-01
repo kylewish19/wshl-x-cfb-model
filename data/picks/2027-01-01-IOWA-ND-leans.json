@@ -1,0 +1,31 @@
+{
+ "said_at": "2027-01-01 10:57 AM ET",
+ "game_id": 401874320,
+ "status": "leans given in chat, not locked model picks",
+ "leans": [
+  {
+   "pick": "Nolan James Jr. anytime TD",
+   "price": -150
+  },
+  {
+   "pick": "Hank Brown anytime TD",
+   "price": 200
+  },
+  {
+   "pick": "Iowa 6+ kicking points",
+   "price": 105
+  },
+  {
+   "pick": "Iowa over 16.5 points",
+   "price": -120
+  },
+  {
+   "pick": "Carr over 18.5 completions",
+   "price": -128
+  },
+  {
+   "pick": "SGP: Carr 200+ pass yds, Faison 4+ rec",
+   "price": null
+  }
+ ]
+}
