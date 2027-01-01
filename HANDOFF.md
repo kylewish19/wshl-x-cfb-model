@@ -22,7 +22,7 @@ Updated January 1, 2027, 10:00 AM ET.
 | `data/picks/2026-12-30-props.json` | Dec 30, 6:29 PM | props v1 |
 | `data/picks/2026-12-30-games.json` | Dec 30, 6:54 PM | games retrain |
 | `data/picks/2027-01-01-props.json` | Jan 1, 9:51 AM | props v2 refit through Dec 31 |
-| `data/picks/2027-01-01-games.json` | Jan 1, about 9:56 AM | games refit through Dec 31 |
+| `data/picks/2027-01-01-games.json` | Jan 1, 9:55 AM | games refit through Dec 31 |
 
 `data/picks/early/` holds early looks for December 31 to January 2. They are **not** locked. Rerun and lock on game day after checking injuries.
 
