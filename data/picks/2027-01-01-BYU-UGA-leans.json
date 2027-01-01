@@ -1,0 +1,35 @@
+{
+ "said_at": "2027-01-01 2:25 PM ET",
+ "game_id": 401874342,
+ "status": "leans given in chat, not locked model picks",
+ "leans": [
+  {
+   "pick": "Gunner Stockton over 16.5 completions",
+   "price": -128
+  },
+  {
+   "pick": "Gunner Stockton 225+ passing yards",
+   "price": 104
+  },
+  {
+   "pick": "BYU over 16.5 points",
+   "price": 114
+  },
+  {
+   "pick": "BYU 5+ kicking points",
+   "price": 120
+  },
+  {
+   "pick": "Bear Bachmeier anytime TD",
+   "price": 165
+  },
+  {
+   "pick": "Legend Glasker anytime TD",
+   "price": 310
+  },
+  {
+   "pick": "SGP: Stockton 200+ pass yds, over 16.5 completions",
+   "price": null
+  }
+ ]
+}

@@ -1,0 +1,2322 @@
+{
+ "book": "FanDuel",
+ "source": "Kyle's screen recording",
+ "seen": "2027-01-01 1:50 to 1:59 PM ET",
+ "game_id": 401874342,
+ "game": {
+  "spread": {
+   "BYU": [
+    17.5,
+    -104
+   ],
+   "Georgia": [
+    -17.5,
+    -116
+   ]
+  },
+  "money": {
+   "BYU": 800,
+   "Georgia": -1400
+  },
+  "total": [
+   49.5,
+   -106,
+   -114
+  ],
+  "team_yards": {
+   "BYU": [
+    291.5,
+    -113,
+    -113
+   ],
+   "Georgia": [
+    407.5,
+    -113,
+    -113
+   ]
+  },
+  "team_rush": {
+   "BYU": [
+    99.5,
+    -113,
+    -113
+   ],
+   "Georgia": [
+    179.5,
+    -113,
+    -113
+   ]
+  },
+  "pass_rush": {
+   "Gunner Stockton": [
+    248.5,
+    -114,
+    -114
+   ],
+   "Bear Bachmeier": [
+    232.5,
+    -114,
+    -114
+   ]
+  },
+  "kicking_points": {
+   "BYU": {
+    "3": -250,
+    "4": -145,
+    "5": 120,
+    "6": 185,
+    "7": 290,
+    "8": 470
+   },
+   "Georgia": {
+    "6": -550,
+    "7": -290,
+    "8": -170,
+    "9": -105,
+    "10": 150,
+    "11": 240
+   }
+  },
+  "field_goals": {
+   "BYU": {
+    "1": -175,
+    "2": 260
+   },
+   "Georgia": {
+    "1": -450,
+    "2": 105,
+    "3": 380
+   }
+  },
+  "team_total": {
+   "BYU": {
+    "7.5": [
+     -430,
+     300
+    ],
+    "9.5": [
+     -350,
+     255
+    ],
+    "10.5": [
+     -230,
+     176
+    ],
+    "13.5": [
+     -162,
+     126
+    ],
+    "14.5": [
+     -111,
+     -115
+    ],
+    "15.5": [
+     -102,
+     -125
+    ],
+    "16.5": [
+     114,
+     -148
+    ],
+    "17.5": [
+     152,
+     -200
+    ],
+    "20.5": [
+     220,
+     -295
+    ],
+    "21.5": [
+     280,
+     -390
+    ],
+    "23.5": [
+     340,
+     -500
+    ],
+    "24.5": [
+     450,
+     -720
+    ]
+   },
+   "Georgia": {
+    "24.5": [
+     -460,
+     320
+    ],
+    "27.5": [
+     -310,
+     230
+    ],
+    "28.5": [
+     -245,
+     186
+    ],
+    "30.5": [
+     -196,
+     152
+    ],
+    "31.5": [
+     -140,
+     110
+    ],
+    "33.5": [
+     -128,
+     100
+    ],
+    "34.5": [
+     102,
+     -130
+    ],
+    "35.5": [
+     124,
+     -160
+    ],
+    "37.5": [
+     146,
+     -188
+    ],
+    "38.5": [
+     200,
+     -265
+    ],
+    "41.5": [
+     280,
+     -390
+    ]
+   }
+  },
+  "alt_yards": {
+   "BYU": {
+    "250": -280,
+    "275": -162,
+    "300": 104,
+    "325": 172,
+    "350": 280,
+    "375": 430,
+    "400": 680
+   },
+   "Georgia": {
+    "325": -770,
+    "350": -410,
+    "375": -230,
+    "400": -136,
+    "425": 126,
+    "450": 210,
+    "475": 330,
+    "500": 520
+   }
+  },
+  "margin": {
+   "BYU": {
+    "1-6": 1500,
+    "7-12": 3000,
+    "13-18": 7500
+   },
+   "Georgia": {
+    "1-6": 650,
+    "7-12": 500,
+    "13-18": 470,
+    "19-24": 490,
+    "25-30": 600,
+    "31-36": 750,
+    "37-42": 1300
+   }
+  }
+ },
+ "prices": [
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 124.5,
+   "over": -1500,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 149.5,
+   "over": -590,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 174.5,
+   "over": -300,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 199.5,
+   "over": -168,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 224.5,
+   "over": 104,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 249.5,
+   "over": 176,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 274.5,
+   "over": 290,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 299.5,
+   "over": 470,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 324.5,
+   "over": 790,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 349.5,
+   "over": 1200,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 374.5,
+   "over": 1800,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 399.5,
+   "over": 3000,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 99.5,
+   "over": -1250,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 124.5,
+   "over": -500,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 149.5,
+   "over": -245,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 174.5,
+   "over": -134,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 199.5,
+   "over": 132,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 224.5,
+   "over": 225,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 249.5,
+   "over": 370,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 274.5,
+   "over": 610,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 299.5,
+   "over": 980,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 324.5,
+   "over": 1500,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 349.5,
+   "over": 2500,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_yds",
+   "line": 182.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_yds",
+   "line": 218.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_td",
+   "line": 1.5,
+   "over": -138,
+   "under": 108
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_td",
+   "line": 0.5,
+   "over": -174,
+   "under": 136
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_cmp",
+   "line": 16.5,
+   "over": -118,
+   "under": -112
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_cmp",
+   "line": 16.5,
+   "over": -128,
+   "under": -104
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_att",
+   "line": 28.5,
+   "over": -114,
+   "under": -114
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_att",
+   "line": 24.5,
+   "over": -114,
+   "under": -114
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_td",
+   "line": 0.5,
+   "over": -178,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_td",
+   "line": 1.5,
+   "over": 300,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_td",
+   "line": 2.5,
+   "over": 1100,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_td",
+   "line": 0.5,
+   "over": -800,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_td",
+   "line": 1.5,
+   "over": -140,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_td",
+   "line": 2.5,
+   "over": 255,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_td",
+   "line": 3.5,
+   "over": 800,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "pass_int",
+   "line": 0.5,
+   "over": -275,
+   "under": 198
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "pass_int",
+   "line": 0.5,
+   "over": 144,
+   "under": -194
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -1100,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": -670,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": -460,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": -350,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": -215,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": -142,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 59.5,
+   "over": 104,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 69.5,
+   "over": 146,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 79.5,
+   "over": 200,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 89.5,
+   "over": 280,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 99.5,
+   "over": 360,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 109.5,
+   "over": 480,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 124.5,
+   "over": 750,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": -1400,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -650,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": -430,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": -295,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": -210,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": -118,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": 138,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 59.5,
+   "over": 215,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 69.5,
+   "over": 310,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 79.5,
+   "over": 450,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 89.5,
+   "over": 630,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 99.5,
+   "over": 900,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -1000,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": -620,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": -400,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": -295,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": -172,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": -108,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 59.5,
+   "over": 138,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 69.5,
+   "over": 200,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 79.5,
+   "over": 285,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 89.5,
+   "over": 400,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 99.5,
+   "over": 540,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 109.5,
+   "over": 750,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": -1000,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -560,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": -390,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": -265,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": -196,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": -118,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": 132,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 59.5,
+   "over": 196,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 69.5,
+   "over": 280,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 79.5,
+   "over": 390,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 89.5,
+   "over": 520,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 99.5,
+   "over": 750,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 4.5,
+   "over": -1400,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": -670,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -410,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": -290,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": -205,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": -156,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": 110,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": 172,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 59.5,
+   "over": 255,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 69.5,
+   "over": 360,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 79.5,
+   "over": 520,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 89.5,
+   "over": 750,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 4.5,
+   "over": -720,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": -400,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -260,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": -174,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": -128,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": 108,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": 182,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": 285,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 59.5,
+   "over": 430,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 69.5,
+   "over": 600,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 79.5,
+   "over": 900,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec_yds",
+   "line": 4.5,
+   "over": -174,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": 116,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": 196,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": 300,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": 430,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": 600,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 4.5,
+   "over": -280,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": -148,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": 110,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": 162,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": 230,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": 300,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": 500,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": 830,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 4.5,
+   "over": -265,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": -170,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -113,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": 128,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": 172,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": 230,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": 390,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": 600,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 4.5,
+   "over": -280,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": -180,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -122,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": 116,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": 152,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": 200,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": 330,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": 480,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 4.5,
+   "over": -250,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 9.5,
+   "over": -148,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": 104,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 19.5,
+   "over": 150,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 24.5,
+   "over": 210,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 29.5,
+   "over": 265,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 39.5,
+   "over": 440,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 49.5,
+   "over": 680,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec_yds",
+   "line": 55.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec_yds",
+   "line": 40.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec_yds",
+   "line": 40.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec_yds",
+   "line": 48.5,
+   "over": -116,
+   "under": -110
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec_yds",
+   "line": 26.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec_yds",
+   "line": 35.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec_yds",
+   "line": 7.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec_yds",
+   "line": 12.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec_yds",
+   "line": 14.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec_yds",
+   "line": 15.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec_yds",
+   "line": 12.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec",
+   "line": 3.5,
+   "over": 112,
+   "under": -142
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec",
+   "line": 4.5,
+   "over": 130,
+   "under": -166
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec",
+   "line": 3.5,
+   "over": 108,
+   "under": -136
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec",
+   "line": 3.5,
+   "over": -134,
+   "under": 106
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec",
+   "line": 2.5,
+   "over": 126,
+   "under": -160
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec",
+   "line": 1.5,
+   "over": 120,
+   "under": -154
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec",
+   "line": 2.5,
+   "over": -134,
+   "under": 106
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -126,
+   "under": -102
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec",
+   "line": 1.5,
+   "over": 126,
+   "under": -160
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec",
+   "line": 1.5,
+   "over": 126,
+   "under": -160
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -700,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec",
+   "line": 2.5,
+   "over": -230,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec",
+   "line": 3.5,
+   "over": 110,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec",
+   "line": 4.5,
+   "over": 225,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "rec",
+   "line": 5.5,
+   "over": 410,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -400,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec",
+   "line": 2.5,
+   "over": -138,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec",
+   "line": 3.5,
+   "over": 168,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "rec",
+   "line": 4.5,
+   "over": 320,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -1400,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec",
+   "line": 2.5,
+   "over": -380,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec",
+   "line": 3.5,
+   "over": -160,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec",
+   "line": 4.5,
+   "over": 130,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec",
+   "line": 5.5,
+   "over": 235,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec",
+   "line": 6.5,
+   "over": 410,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "rec",
+   "line": 7.5,
+   "over": 700,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -650,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec",
+   "line": 2.5,
+   "over": -220,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec",
+   "line": 3.5,
+   "over": 104,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec",
+   "line": 4.5,
+   "over": 210,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "rec",
+   "line": 5.5,
+   "over": 400,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -1000,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec",
+   "line": 2.5,
+   "over": -320,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec",
+   "line": 3.5,
+   "over": -140,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec",
+   "line": 4.5,
+   "over": 146,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec",
+   "line": 5.5,
+   "over": 270,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "rec",
+   "line": 6.5,
+   "over": 450,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec",
+   "line": 0.5,
+   "over": -1200,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -235,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec",
+   "line": 2.5,
+   "over": 122,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "rec",
+   "line": 3.5,
+   "over": 280,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec",
+   "line": 0.5,
+   "over": -340,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec",
+   "line": 1.5,
+   "over": 118,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "rec",
+   "line": 2.5,
+   "over": 310,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec",
+   "line": 0.5,
+   "over": -500,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -132,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec",
+   "line": 2.5,
+   "over": 205,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rec",
+   "line": 3.5,
+   "over": 430,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec",
+   "line": 0.5,
+   "over": -350,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec",
+   "line": 1.5,
+   "over": 124,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "rec",
+   "line": 2.5,
+   "over": 350,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec",
+   "line": 0.5,
+   "over": -490,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec",
+   "line": 1.5,
+   "over": -114,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "rec",
+   "line": 2.5,
+   "over": 235,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec",
+   "line": 0.5,
+   "over": -350,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec",
+   "line": 1.5,
+   "over": 122,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "rec",
+   "line": 2.5,
+   "over": 320,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 19.5,
+   "over": -900,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 24.5,
+   "over": -550,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 29.5,
+   "over": -360,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 39.5,
+   "over": -188,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 49.5,
+   "over": -108,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 59.5,
+   "over": 148,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 69.5,
+   "over": 220,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 79.5,
+   "over": 310,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 89.5,
+   "over": 430,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 99.5,
+   "over": 580,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 109.5,
+   "over": 800,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 4.5,
+   "over": -1800,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 9.5,
+   "over": -900,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 14.5,
+   "over": -600,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 19.5,
+   "over": -420,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 24.5,
+   "over": -310,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 29.5,
+   "over": -230,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 39.5,
+   "over": -132,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 49.5,
+   "over": 120,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 59.5,
+   "over": 182,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 69.5,
+   "over": 250,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 79.5,
+   "over": 360,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 89.5,
+   "over": 490,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 99.5,
+   "over": 640,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 4.5,
+   "over": -670,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 9.5,
+   "over": -360,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 14.5,
+   "over": -235,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 19.5,
+   "over": -158,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 24.5,
+   "over": -108,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 29.5,
+   "over": 128,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 39.5,
+   "over": 220,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 49.5,
+   "over": 320,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 59.5,
+   "over": 520,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 69.5,
+   "over": 700,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 14.5,
+   "over": -1200,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 19.5,
+   "over": -600,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 24.5,
+   "over": -400,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 29.5,
+   "over": -275,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 39.5,
+   "over": -154,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 49.5,
+   "over": 108,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 59.5,
+   "over": 164,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 69.5,
+   "over": 230,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 79.5,
+   "over": 320,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 89.5,
+   "over": 430,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 99.5,
+   "over": 580,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 24.5,
+   "over": -1200,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 29.5,
+   "over": -700,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 39.5,
+   "over": -360,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 49.5,
+   "over": -225,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 59.5,
+   "over": -144,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 69.5,
+   "over": 102,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 79.5,
+   "over": 146,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 89.5,
+   "over": 198,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 99.5,
+   "over": 270,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 109.5,
+   "over": 350,
+   "under": null
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 124.5,
+   "over": 520,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "rush_yds",
+   "line": 48.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "rush_yds",
+   "line": 23.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "rush_yds",
+   "line": 42.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "rush_yds",
+   "line": 44.5,
+   "over": -116,
+   "under": -110
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "rush_yds",
+   "line": 65.5,
+   "over": -112,
+   "under": -112
+  },
+  {
+   "player": "Nate Frazier",
+   "stat": "tds",
+   "line": 0.5,
+   "over": -145,
+   "under": null
+  },
+  {
+   "player": "Gunner Stockton",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 115,
+   "under": null
+  },
+  {
+   "player": "Dwight Phillips Jr.",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 135,
+   "under": null
+  },
+  {
+   "player": "Bear Bachmeier",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 165,
+   "under": null
+  },
+  {
+   "player": "Talyn Taylor",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 170,
+   "under": null
+  },
+  {
+   "player": "LJ Martin",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 170,
+   "under": null
+  },
+  {
+   "player": "Craig Dandridge",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 250,
+   "under": null
+  },
+  {
+   "player": "Legend Glasker",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 310,
+   "under": null
+  },
+  {
+   "player": "Walker Lyons",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 330,
+   "under": null
+  },
+  {
+   "player": "Kyler Kasper",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 330,
+   "under": null
+  },
+  {
+   "player": "London Humphreys",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 360,
+   "under": null
+  },
+  {
+   "player": "Bo Walker",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 380,
+   "under": null
+  },
+  {
+   "player": "Chauncey Bowens",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 390,
+   "under": null
+  },
+  {
+   "player": "Lawson Luckie",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 410,
+   "under": null
+  },
+  {
+   "player": "Jaden Reddell",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 430,
+   "under": null
+  },
+  {
+   "player": "Isiah Canion",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 470,
+   "under": null
+  },
+  {
+   "player": "Jojo Phillips",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 750,
+   "under": null
+  },
+  {
+   "player": "Ethan Barbour",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 750,
+   "under": null
+  },
+  {
+   "player": "Preston Rex",
+   "stat": "tds",
+   "line": 0.5,
+   "over": 1300,
+   "under": null
+  }
+ ]
+}
