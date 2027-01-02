@@ -1,0 +1,12 @@
+{"checked_at": "2027-01-02T09:16:00-05:00",
+ "sources": ["https://www.theozarkedge.com/cfb/opt-outs/", "https://www.rotowire.com/cfootball/article/bowl-season-fanduel-dfs-picks-saturday-january-2-155392", "https://sports.yahoo.com/college-football/articles/oklahoma-missing-six-key-players-033743652.html", "https://www.thespread.com/ncaaf-articles/oklahoma-vs-wisconsin-odds-preview-january-2-2027/", "https://www.newstribune.com/news/2027/jan/02/flora-iowa-state-take-on-depleted-lsu-at-liberty-bowl/", "https://www.newsbreak.com/college-sports-network-302312545/5103575268694-liberty-bowl-opt-outs-and-injury-report-top-players-not-participating-in-lsu-vs-iowa-state"],
+ "qb_notes": {"Wisconsin Badgers": "Colton Joseph starts but may be limited to one half", "LSU Tigers": "Sam Leavitt expected to start, Husan Longstreet may rotate", "North Dakota State Bison": "Nathan Hayes playing through a lower-body injury", "Ohio Bobcats": "Nick Poulos hurt, freshman Levi Davis expected to start", "Memphis Tigers": "Air Noland first college start", "Louisiana Tech Bulldogs": "Brady Vodicka first college start"},
+ "teams": {
+  "Oklahoma Sooners": {"out": ["Jett Niu", "Gabe Sawchuk", "Tory Blaylock", "Xavier Robinson", "Trell Harris", "Isaiah Sategna III", "Hayden Hansen"], "in": ["John Mateer", "Rocky Beers"]},
+  "Wisconsin Badgers": {"out": ["Danny O'Neil"], "in": ["Colton Joseph"], "question": ["Colton Joseph"]},
+  "Memphis Tigers": {"out": ["Marcus Stokes", "Brady Kluse", "Stonka Burnside", "Jonathan Harding", "Hunter Tipton"], "in": ["Air Noland"], "question": ["Rahim Hutchins Jr.", "Garrett Essner", "Air Noland"]},
+  "Louisiana Tech Bulldogs": {"out": ["Blake Baker", "Trey Kukuk", "Jackson Bradley", "Harrison Williams", "Jalen Mickens", "Marcus Calwise Jr.", "Eli Finley"], "in": ["Brady Vodicka"], "question": ["Brady Vodicka"]},
+  "Ohio Bobcats": {"out": ["Matt Vezza", "Nick Poulos"], "in": ["Levi Davis"], "question": ["Levi Davis", "James Kelly"]},
+  "North Dakota State Bison": {"in": ["Nathan Hayes"], "question": ["DJ Scott", "Logan Conklin", "Nathan Hayes"]},
+  "Iowa State Cyclones": {"out": ["Cody Jackson", "Dominic Overby", "Evan Boyd", "Carter Pabst", "Jordyn Bailey"], "question": ["Connor Moberly"]},
+  "LSU Tigers": {"out": ["Landen Clark", "Harlem Berry", "Jayce Brown", "Jackson Harris", "Phillip Wright III", "Winston Watkins", "Trey'Dez Green"], "in": ["Sam Leavitt"], "question": ["Sam Leavitt"]}}}
