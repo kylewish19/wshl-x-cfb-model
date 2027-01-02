@@ -18,6 +18,9 @@ for a in sys.argv[3:]:
     pf, gf, st = a.split("|")
     for src, dst, k in ((pf, props, "picks"), (gf, gm, "games")):
         x = json.load(open(R + src))[k]; [r.update(st=st) for r in x]; dst += x
+for x in props + gm:
+    if x["game_id"] == 401874321: x["kickoff"] = "2027-01-02T21:00:00Z"   # Rose Bowl, postponed from Friday
+props[:] = [x for x in props if pd.Timestamp(x["kickoff"]) > pd.Timestamp.now(tz="UTC")]; gm[:] = [x for x in gm if pd.Timestamp(x["kickoff"]) > pd.Timestamp.now(tz="UTC")]
 # receivers can be shut out, which box scores never show the prop models: scale those chances down (props/shutout.py)
 import os
 for a in sys.argv[3:]:
@@ -28,6 +31,7 @@ for a in sys.argv[3:]:
             q = z.get(str(p["athlete_id"]))
             if q and (p["game_id"], p["athlete_id"]) in ids and (p["stat"] in ("rec", "rec_yds") or p["stat"] == "tds" and p["pos"] in ("WR", "TE")):
                 p["ladder"] = {k: v * (1 - q) for k, v in p["ladder"].items()}
+for x in props + gm: x["kickoff"] = str(pd.Timestamp(x["kickoff"]))
 gm.sort(key=lambda g: g["kickoff"])
 G = {g["game_id"]: g for g in gm}
 def when(k): return pd.Timestamp(k).tz_convert("America/New_York").strftime("%a %b %-d, %-I:%M %p")
@@ -53,6 +57,7 @@ def sheet(name, cols, rows, widths, fmts={}, rank=None, yellow=()):
     return ws
 # 1. No sweat: nobody questionable, and nobody whose own starting QB is questionable (lesson of Dec 31, SMU)
 QB_DOUBT = {p["team"] for p in props if p.get("question") and p["pos"] == "QB"}
+for a in sys.argv[3:]: QB_DOUBT |= set(json.load(open(R + a.split("|")[0])).get("availability", {}).get("qb_notes", {}))   # first-time, hurt or rotating starters
 legs = []
 for p in props:
     v = p["last10"]
