@@ -1,0 +1,194 @@
+{
+ "note": "Chat leans, graded from the same box scores as the locked card. One unit each. Not locked model picks.",
+ "games": [
+  {
+   "game": "IOWA-ND",
+   "priced_record": "6-4",
+   "units": 1.92,
+   "leans": [
+    {
+     "pick": "Nolan James Jr. anytime TD",
+     "price": -150,
+     "actual": "0 TD, 115 rush yds",
+     "hit": false,
+     "units": -1
+    },
+    {
+     "pick": "Hank Brown anytime TD",
+     "price": 200,
+     "actual": "0 TD",
+     "hit": false,
+     "units": -1
+    },
+    {
+     "pick": "Iowa 6+ kicking points",
+     "price": 105,
+     "actual": "7",
+     "hit": true,
+     "units": 1.05
+    },
+    {
+     "pick": "Iowa over 16.5 points",
+     "price": -120,
+     "actual": "21",
+     "hit": true,
+     "units": 0.833
+    },
+    {
+     "pick": "Carr over 18.5 completions",
+     "price": -128,
+     "actual": "29",
+     "hit": true,
+     "units": 0.781
+    },
+    {
+     "pick": "SGP: Carr 200+ pass yds, Faison 4+ rec",
+     "price": null,
+     "actual": "311 yds, 8 rec",
+     "hit": true,
+     "units": null
+    },
+    {
+     "pick": "Reece Vander Zee over 2.5 receptions",
+     "price": -144,
+     "said": "11:00 AM",
+     "actual": "3",
+     "hit": true,
+     "units": 0.694
+    },
+    {
+     "pick": "Notre Dame by 1 to 6",
+     "price": 420,
+     "said": "11:12 AM",
+     "note": "for fun only",
+     "actual": "won by 13",
+     "hit": false,
+     "units": -1
+    },
+    {
+     "pick": "Iowa under 295.5 total yards",
+     "price": -113,
+     "said": "11:15 AM",
+     "actual": "314",
+     "hit": false,
+     "units": -1
+    },
+    {
+     "pick": "Iowa over 17.5 points",
+     "price": 122,
+     "said": "11:15 AM",
+     "actual": "21",
+     "hit": true,
+     "units": 1.22
+    },
+    {
+     "pick": "Notre Dame 400+ total yards",
+     "price": 134,
+     "said": "11:15 AM",
+     "actual": "480",
+     "hit": true,
+     "units": 1.34
+    }
+   ]
+  },
+  {
+   "game": "BYU-UGA",
+   "priced_record": "4-5",
+   "units": -0.72,
+   "leans": [
+    {
+     "pick": "Gunner Stockton over 16.5 completions",
+     "price": -128,
+     "actual": "18",
+     "hit": true,
+     "units": 0.781
+    },
+    {
+     "pick": "Gunner Stockton 225+ passing yards",
+     "price": 104,
+     "actual": "167",
+     "hit": false,
+     "units": -1
+    },
+    {
+     "pick": "BYU over 16.5 points",
+     "price": 114,
+     "actual": "15",
+     "hit": false,
+     "units": -1
+    },
+    {
+     "pick": "BYU 5+ kicking points",
+     "price": 120,
+     "actual": "1",
+     "hit": false,
+     "units": -1
+    },
+    {
+     "pick": "Bear Bachmeier anytime TD",
+     "price": 165,
+     "actual": "1 rush TD",
+     "hit": true,
+     "units": 1.65
+    },
+    {
+     "pick": "Legend Glasker anytime TD",
+     "price": 310,
+     "actual": "0 TD, 3 rec",
+     "hit": false,
+     "units": -1
+    },
+    {
+     "pick": "SGP: Stockton 200+ pass yds, over 16.5 completions",
+     "price": null,
+     "actual": "167 yds",
+     "hit": false,
+     "units": null
+    },
+    {
+     "pick": "BYU +17.5",
+     "price": -104,
+     "note": "slight lean",
+     "actual": "lost by 16",
+     "hit": true,
+     "units": 0.962
+    },
+    {
+     "pick": "BYU over 99.5 team rushing yards",
+     "price": -113,
+     "said": "2:31 PM",
+     "actual": "127",
+     "hit": true,
+     "units": 0.885
+    },
+    {
+     "pick": "Georgia by 1 to 6",
+     "price": 650,
+     "said": "2:31 PM",
+     "note": "for fun only",
+     "actual": "won by 16",
+     "hit": false,
+     "units": -1
+    }
+   ]
+  }
+ ],
+ "total": {
+  "priced_record": "10-9",
+  "units": 1.2
+ },
+ "user_parlay": {
+  "legs": [
+   "Carr over pass yards (234.5)",
+   "Carr over completions (18.5)",
+   "Faison over receiving yards (65.5)"
+  ],
+  "actual": [
+   "311",
+   "29",
+   "133"
+  ],
+  "hit": true,
+  "price": null
+ }
+}

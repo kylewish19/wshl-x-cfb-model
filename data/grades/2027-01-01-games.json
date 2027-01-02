@@ -1,0 +1,38 @@
+[
+ {
+  "game_id": 401874320,
+  "set": "locked",
+  "game": "Iowa Hawkeyes 21 @ Notre Dame Fighting Irish 34",
+  "model_margin": 9.9,
+  "actual_margin": 13,
+  "winner_right": true,
+  "model_total": 46.9,
+  "actual_total": 55,
+  "yards": [
+   296,
+   386
+  ],
+  "actual_yards": [
+   314,
+   480
+  ]
+ },
+ {
+  "game_id": 401874342,
+  "set": "locked",
+  "game": "BYU Cougars 15 @ Georgia Bulldogs 31",
+  "model_margin": 13.2,
+  "actual_margin": 16,
+  "winner_right": true,
+  "model_total": 51.3,
+  "actual_total": 46,
+  "yards": [
+   299,
+   403
+  ],
+  "actual_yards": [
+   257,
+   377
+  ]
+ }
+]
