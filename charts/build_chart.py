@@ -18,6 +18,16 @@ for a in sys.argv[3:]:
     pf, gf, st = a.split("|")
     for src, dst, k in ((pf, props, "picks"), (gf, gm, "games")):
         x = json.load(open(R + src))[k]; [r.update(st=st) for r in x]; dst += x
+# receivers can be shut out, which box scores never show the prop models: scale those chances down (props/shutout.py)
+import os
+for a in sys.argv[3:]:
+    sf = R + a.split("|")[0].replace("-props.json", "-shutout.json")
+    if os.path.exists(sf):
+        z = json.load(open(sf))["players"]; ids = {(x["game_id"], x["athlete_id"]) for x in json.load(open(R + a.split("|")[0]))["picks"]}
+        for p in props:
+            q = z.get(str(p["athlete_id"]))
+            if q and (p["game_id"], p["athlete_id"]) in ids and (p["stat"] in ("rec", "rec_yds") or p["stat"] == "tds" and p["pos"] in ("WR", "TE")):
+                p["ladder"] = {k: v * (1 - q) for k, v in p["ladder"].items()}
 gm.sort(key=lambda g: g["kickoff"])
 G = {g["game_id"]: g for g in gm}
 def when(k): return pd.Timestamp(k).tz_convert("America/New_York").strftime("%a %b %-d, %-I:%M %p")
@@ -69,7 +79,8 @@ for i, r in enumerate(rows, 2): r[4] = ok(f"D{i}", f"C{i}")
 sheet("Alternate numbers", ["Player", "Number", "Our chance", "FanDuel price (type it in)", "Good price?", "Fair price", "Hit in last 10", "Matchup rank", "Game", "Status"], rows, [24, 24, 10, 14, 16, 10, 11, 10, 26, 17], {3: "0%", 4: "+0;-0", 6: "+0;-0"}, rank=8, yellow=(4,))
 # 4. Games
 rows = []
-note = {401874320: 'Notre Dame WR Brayden Robinson questionable'}
+note = {401874432: 'Wisconsin QB Colton Joseph may play one half; Oklahoma without WRs Sategna and Harris', 401874433: 'Both starting QBs are first-timers; the model does not know that', 401923399: 'Ohio QB Nick Poulos out; NDSU QB Nathan Hayes playing hurt; windy',
+        401874395: 'LSU missing its top receivers; Leavitt may share snaps with Longstreet', 401874321: 'Moved from Friday; soggy field'}
 for g in gm:
     h, a = SHORT[g["home"]], SHORT[g["away"]]; fav, p = (h, g["home_win"]) if g["home_win"] >= .5 else (a, 1 - g["home_win"])
     rows.append([f"{a} vs {h}", fav, p, fair(p), f"{fav} by {abs(g['home_margin']):.1f}", g["total"], f"{a} {g['away_yards']}, {h} {g['home_yards']}", note.get(g["game_id"], ""), when(g["kickoff"]), g["st"]])
@@ -86,7 +97,8 @@ rows = [[x["label"], x["2026"]["n"], round(x["2026"]["mae_model"], 2), round(x["
 sheet("How it tested", ["Prop", "2026 tests", "Model's average miss", "Season average's miss", "Right side of his season average, 2026", "Same test, 2025"], rows, [22, 12, 14, 14, 20, 14], {3: "0.00", 4: "0.00", 5: "0%", 6: "0%"})
 # 7. Results so far
 U2 = dict(U, tds="TDs"); rows = []
-for d, card, gr, lab in (("Wed Dec 30", "picks/2026-12-30-props.json", "grades/2026-12-30-props.json", "Locked"), ("Thu Dec 31", "picks/early/2026-12-31_to_2027-01-02-props.json", "grades/2026-12-31-props-early-look.json", "Early look, not locked")):
+for d, card, gr, lab in (("Wed Dec 30", "picks/2026-12-30-props.json", "grades/2026-12-30-props.json", "Locked"), ("Thu Dec 31", "picks/early/2026-12-31_to_2027-01-02-props.json", "grades/2026-12-31-props-early-look.json", "Early look, not locked"),
+                        ("Fri Jan 1", "picks/2027-01-01-props.json", "grades/2027-01-01-props.json", "Locked")):
     for p, g in zip(json.load(open(R + card))["picks"], json.load(open(R + gr))["rows"]):
         v = p["last10"]
         if g["result"] != "GRADED" or len(v) < 8 or p["stat"] == "pass_int": continue

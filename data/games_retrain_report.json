@@ -1,123 +1,123 @@
 {
-  "completed_games": 11224,
-  "created_at": "2027-01-01T14:39:50.549337+00:00",
+  "completed_games": 11226,
+  "created_at": "2027-01-02T13:59:18.879286+00:00",
   "data_range": {
     "first_kickoff": "2014-08-28 22:00:00+00:00",
-    "last_kickoff": "2027-01-01 00:30:00+00:00"
+    "last_kickoff": "2027-01-01 21:00:00+00:00"
   },
   "markets": {
     "home_margin": {
-      "artifact": "/home/claude/work/games_out_0101/models/cfb_home_margin_v0.2.0.joblib",
+      "artifact": "/home/claude/work/games_out_0102/models/cfb_home_margin_v0.2.0.joblib",
       "categorical_features": 3,
       "comparison": {
         "anchor_feature": "home_fpi_predicted_margin",
         "baseline": "ESPN pregame FPI margin",
-        "baseline_mae": 12.612973625886525,
-        "baseline_rmse": 15.937383476267119,
+        "baseline_mae": 12.610988034566807,
+        "baseline_rmse": 15.935714149927607,
         "fixed_model_weight": 0.2,
-        "model_mae": 12.576198957248284,
-        "model_rmse": 15.883446252549064,
+        "model_mae": 12.573966895792678,
+        "model_rmse": 15.88173549433332,
         "recent_two_season_oof": {
-          "baseline_rmse": 15.658212910064112,
-          "model_rmse": 15.579556318944212,
-          "n": 1870,
-          "relative_rmse_improvement": 0.005023344079664717,
+          "baseline_rmse": 15.650319973211055,
+          "model_rmse": 15.57147305658808,
+          "n": 1872,
+          "relative_rmse_improvement": 0.005038038631666255,
           "seasons": [
             2025,
             2026
           ]
         },
-        "relative_rmse_improvement": 0.0033843211339160397,
-        "same_row_oof_n": 9024,
+        "relative_rmse_improvement": 0.003387275592825087,
+        "same_row_oof_n": 9026,
         "status": "marginal_predictive_improvement"
       },
-      "model_id": "4e49290de7e935e3",
+      "model_id": "8203b366364893c6",
       "numeric_features": 552,
-      "training_rows": 11224,
+      "training_rows": 11226,
       "walk_forward_metrics": {
         "brier": null,
-        "interval_80_coverage": 0.7998244073748902,
+        "interval_80_coverage": 0.7998683344305464,
         "log_loss": null,
-        "mae": 12.6185940873645,
-        "n_oof": 9112,
-        "n_rows": 11224,
-        "rmse": 15.948820466251524
+        "mae": 12.616374274224436,
+        "n_oof": 9114,
+        "n_rows": 11226,
+        "rmse": 15.947118854514871
       }
     },
     "team_total_offense_yards": {
-      "artifact": "/home/claude/work/games_out_0101/models/cfb_team_total_offense_yards_v0.2.0.joblib",
+      "artifact": "/home/claude/work/games_out_0102/models/cfb_team_total_offense_yards_v0.2.0.joblib",
       "categorical_features": 2,
       "comparison": {
         "anchor_feature": "expected_team_offense_yards_pregame_ewm",
         "baseline": "shifted offense-versus-defense yard expectation",
-        "baseline_mae": 83.54951760115986,
-        "baseline_rmse": 104.82865216219908,
+        "baseline_mae": 83.54177543749937,
+        "baseline_rmse": 104.82100444128498,
         "fixed_model_weight": 0.9,
-        "model_mae": 78.11147373866045,
-        "model_rmse": 98.3461820193989,
+        "model_mae": 78.10489626269073,
+        "model_rmse": 98.33877078018043,
         "recent_two_season_oof": {
-          "baseline_rmse": 100.42514626447601,
-          "model_rmse": 91.06309157574377,
-          "n": 3808,
-          "relative_rmse_improvement": 0.09322420765090723,
+          "baseline_rmse": 100.39181680925063,
+          "model_rmse": 91.03288890978986,
+          "n": 3812,
+          "relative_rmse_improvement": 0.09322401164671806,
           "seasons": [
             2025,
             2026
           ]
         },
-        "relative_rmse_improvement": 0.06183872451941858,
-        "same_row_oof_n": 18164,
+        "relative_rmse_improvement": 0.061840980208652294,
+        "same_row_oof_n": 18168,
         "status": "passed_predictive_baseline"
       },
-      "model_id": "f42fbafc87f98faf",
+      "model_id": "5364c9acb6511ae8",
       "numeric_features": 414,
-      "training_rows": 22448,
+      "training_rows": 22452,
       "walk_forward_metrics": {
         "brier": null,
-        "interval_80_coverage": 0.7999341527655839,
+        "interval_80_coverage": 0.7999780557384244,
         "log_loss": null,
-        "mae": 78.16018620118018,
-        "n_oof": 18224,
-        "n_rows": 22448,
-        "rmse": 98.3866788780515
+        "mae": 78.15361968629824,
+        "n_oof": 18228,
+        "n_rows": 22452,
+        "rmse": 98.37928619002076
       }
     },
     "total_points": {
-      "artifact": "/home/claude/work/games_out_0101/models/cfb_total_points_v0.2.0.joblib",
+      "artifact": "/home/claude/work/games_out_0102/models/cfb_total_points_v0.2.0.joblib",
       "categorical_features": 3,
       "comparison": {
         "anchor_feature": "expected_total_pregame_ewm",
         "baseline": "shifted prior-game total expectation",
-        "baseline_mae": 13.188787005633618,
-        "baseline_rmse": 16.62066266776897,
+        "baseline_mae": 13.187318657623821,
+        "baseline_rmse": 16.61912131876096,
         "fixed_model_weight": 0.4,
-        "model_mae": 13.102436458393825,
-        "model_rmse": 16.51844295974539,
+        "model_mae": 13.101013814599698,
+        "model_rmse": 16.516945105134283,
         "recent_two_season_oof": {
-          "baseline_rmse": 15.693097119617827,
-          "model_rmse": 15.532784617747737,
-          "n": 1904,
-          "relative_rmse_improvement": 0.010215478859790158,
+          "baseline_rmse": 15.686317817850291,
+          "model_rmse": 15.526258894631548,
+          "n": 1906,
+          "relative_rmse_improvement": 0.010203728183844648,
           "seasons": [
             2025,
             2026
           ]
         },
-        "relative_rmse_improvement": 0.006150158394214035,
-        "same_row_oof_n": 9082,
+        "relative_rmse_improvement": 0.006148111664082553,
+        "same_row_oof_n": 9084,
         "status": "passed_predictive_baseline"
       },
-      "model_id": "bc06822e23034ed1",
+      "model_id": "4dd2602296e135af",
       "numeric_features": 381,
-      "training_rows": 11224,
+      "training_rows": 11226,
       "walk_forward_metrics": {
         "brier": null,
-        "interval_80_coverage": 0.7998244073748902,
+        "interval_80_coverage": 0.7998683344305464,
         "log_loss": null,
-        "mae": 13.094209174447379,
-        "n_oof": 9112,
-        "n_rows": 11224,
-        "rmse": 16.508711611331087
+        "mae": 13.092793018900094,
+        "n_oof": 9114,
+        "n_rows": 11226,
+        "rmse": 16.507219943525186
       }
     }
   },
@@ -137,7 +137,7 @@
     2026
   ],
   "source": "SportsDataverse cfbfastR-cfb-data",
-  "team_game_rows": 22448,
+  "team_game_rows": 22452,
   "unique_teams": 254,
   "yardage_quality": {
     "excluded_unrepairable_rows": 0,
