@@ -1,0 +1,12 @@
+{"said_at": "2027-01-02 9:40 AM ET", "game_id": 401874321, "status": "leans given in chat, not locked model picks; chances come from the frozen January 1 card",
+ "leans": [
+  {"pick": "Gio Lopez over 199.5 passing yards", "price": -111, "chance": 0.73, "note": "price quoted by sportsbookreview.com before the move; book not stated, may have moved"},
+  {"pick": "Carlos Hernandez 60+ receiving yards", "price": null, "chance": 0.71},
+  {"pick": "Carlos Hernandez 5+ receptions", "price": null, "chance": 0.74},
+  {"pick": "Ryan Wingo 4+ receptions", "price": null, "chance": 0.74},
+  {"pick": "Emmett Mosley V 3+ receptions", "price": null, "chance": 0.67},
+  {"pick": "Gio Lopez 10+ rush attempts", "price": null, "chance": 0.67},
+  {"pick": "Carlos Hernandez anytime TD", "price": null, "chance": 0.40},
+  {"pick": "Gio Lopez anytime TD", "price": null, "chance": 0.40},
+  {"pick": "SGP: Lopez 175+ pass yds, Hernandez 4+ rec, Wingo 3+ rec", "price": null},
+  {"pick": "SGP: Lopez 200+ pass yds, Hernandez 60+ rec yds, Wingo 4+ rec", "price": null}]}
